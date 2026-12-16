@@ -35,7 +35,7 @@ AMBITS = ["A", "B", "C", "D"]
 # Icona de cada àmbit: es fa servir al títol de les preguntes i a la icona del topic.
 ICONES = {"A": "📚", "B": "🏛", "C": "🚓", "D": "📰"}
 # Si Telegram no ofereix una icona de topic, es prova la següent d'aquesta llista.
-ALTERNATIVES = {"🚓": ["🚓", "🚗", "👮‍♂️"]}
+ALTERNATIVES = {"🚓": ["👮‍♂️", "🚓", "🚗"]}
 MINIM = {"A": 7, "B": 7, "C": 7, "D": 3}  # el dilluns cada àmbit es queda amb aquestes
 DIES_D = {0, 2, 4}  # dilluns, dimecres i divendres
 HORA_MINIMA = dt.time(7, 25)
