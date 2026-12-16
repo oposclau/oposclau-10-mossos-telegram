@@ -43,6 +43,7 @@ jobs:
           TG_ADMIN_API_HASH: ${{ secrets.TG_ADMIN_API_HASH }}
           TG_ADMIN_SESSION: ${{ secrets.TG_ADMIN_SESSION }}
           GH_TOKEN: ${{ github.token }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
       - name: Desa l'estat
         if: always()
         run: |

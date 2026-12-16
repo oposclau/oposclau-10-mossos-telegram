@@ -24,6 +24,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from . import full
+
 ARREL = Path(__file__).resolve().parent.parent
 BANC = ARREL / "preguntes" / "banc.json"
 ESTAT = ARREL / "estat" / "estat.json"
@@ -100,7 +102,34 @@ def desar_estat(e):
 
 
 def llegir_banc():
-    return json.loads(BANC.read_text(encoding="utf-8"))
+    """Banc mestre de Google Sheets (àrea 14); si no està connectat, preguntes/banc.json."""
+    ses = full.sessio()
+    if ses is None:
+        print("Avís: GOOGLE_SA_JSON no configurat; es fa servir preguntes/banc.json.")
+        return json.loads(BANC.read_text(encoding="utf-8"))
+    try:
+        banc = full.llegir(ses)
+        print(f"Banc mestre: {len(banc)} preguntes llegides del full de càlcul.")
+        errors = [e for e in validar(banc) if not e.startswith(tuple(p["id"] + ":" for p in banc if p.get("estat") != "aprovada"))]
+        if errors:
+            dolentes = {e.split(":")[0] for e in errors}
+            banc = [p for p in banc if p["id"] not in dolentes]
+            avisar("Preguntes aprovades del banc mestre que el bot no pot publicar:\n- " + "\n- ".join(errors))
+        return banc
+    except Exception as err:  # el full no respon: es publica igualment amb la còpia del repositori
+        avisar(f"No s'ha pogut llegir el banc mestre de Google Sheets ({err}). "
+               "S'ha fet servir preguntes/banc.json.")
+        return json.loads(BANC.read_text(encoding="utf-8"))
+
+
+def anotar_full(registres):
+    ses = full.sessio()
+    if ses is None or not registres:
+        return
+    try:
+        print(f"Full de càlcul: {full.anotar(ses, registres)} preguntes anotades com a publicades.")
+    except Exception as err:
+        avisar(f"No s'ha pogut anotar al banc mestre l'ús a Telegram ({err}).")
 
 
 def validar(banc):
@@ -385,6 +414,7 @@ def diari():
         desar_estat(estat)
     estat["darrer_diari"] = ara.date().isoformat()
     desar_estat(estat)
+    anotar_full([r for r in estat["publicades"] if r["topic"] == "dia" and r["data"] == ara.date().isoformat()])
     if ara.weekday() == 3:  # els dijous, avís d'existències
         comprovar_existencies(banc, estat)
     print("Publicació diària feta.")

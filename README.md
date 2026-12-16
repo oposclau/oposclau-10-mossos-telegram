@@ -26,6 +26,8 @@ Cada pregunta és un qüestionari (quiz) A–D i, a sota, la resposta amb l'expl
 
 ## Secrets (Settings › Secrets and variables › Actions)
 
+- `GOOGLE_SA_JSON`: clau JSON del compte de servei que llegeix el banc mestre.
+
 | Nom | Per a què |
 | --- | --- |
 | `TELEGRAM_BOT_TOKEN` | Token del bot (BotFather) |
@@ -33,7 +35,13 @@ Cada pregunta és un qüestionari (quiz) A–D i, a sota, la resposta amb l'expl
 
 Mai s'escriuen tokens, sessions ni contrasenyes al codi, a xats o a documents.
 
-## Format de `preguntes/banc.json`
+## Banc de preguntes
+
+El bot llegeix el banc mestre de l'àrea 14: el full de Google *2026-12-16_Mossos_Banc-de-preguntes_v1*, pestanya «Preguntes» (Drive › Oposclau_mossos › Banc de preguntes). Només publica les files amb Estat = aprovada i Apta Telegram = Sí que encara no ha publicat. Quan publica una pregunta, n'omple «Telegram · data» i «Telegram · núm.».
+
+Per llegir-lo fa servir un compte de servei de Google: el secret `GOOGLE_SA_JSON` conté la seva clau JSON, i el full està compartit amb el correu del compte com a editor. Si el secret no hi és o el full no respon, el bot fa servir `preguntes/banc.json` i obre un avís.
+
+## Format de `preguntes/banc.json` (còpia de reserva)
 
 ```json
 {"id": "MOS-A-TG-001", "ambit": "A", "enunciat": "…", "opcions": ["…", "…", "…", "…"],
