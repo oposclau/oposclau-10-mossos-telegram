@@ -2,6 +2,7 @@
  {
   "id": "MOS-A-TG-001",
   "ambit": "A",
+  "tema": "A.1",
   "enunciat": "Segons la Guia d'estudi, entre quins segles se situa el naixement de Catalunya?",
   "opcions": [
    "Entre els segles vii i viii",
@@ -12,14 +13,12 @@
   "correcta": "B",
   "explicacio": "La Guia situa el naixement de Catalunya entre els segles ix i x, com a conseqüència de la feblesa de la monarquia franca i de l'enfortiment dels comtats catalans.",
   "font": "Guia d'estudi (juny 2026), tema A.1, Idees força, p. 19",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-A-TG-002",
   "ambit": "A",
+  "tema": "A.3",
   "enunciat": "Entre quins anys va tenir lloc la institucionalització del cos de Mossos d'Esquadra?",
   "opcions": [
    "Entre 1640 i 1652",
@@ -30,14 +29,12 @@
   "correcta": "C",
   "explicacio": "La institucionalització dels Mossos d'Esquadra va tenir lloc entre 1719 i 1721. Durant el segle xviii es van convertir en un precedent de la policia moderna.",
   "font": "Guia d'estudi (juny 2026), tema A.3, Idees força, p. 38",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-A-TG-003",
   "ambit": "A",
+  "tema": "A.2",
   "enunciat": "Qui van ser presidents de la Generalitat durant la Segona República, segons la Guia d'estudi?",
   "opcions": [
    "Francesc Macià i Lluís Companys",
@@ -48,14 +45,12 @@
   "correcta": "A",
   "explicacio": "Durant la Segona República van ser presidents de la Generalitat Francesc Macià i Lluís Companys. Prat de la Riba va presidir la Mancomunitat, no la Generalitat.",
   "font": "Guia d'estudi (juny 2026), tema A.2, Idees força, p. 30",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-A-TG-004",
   "ambit": "A",
+  "tema": "A.4",
   "enunciat": "Segons la Guia d'estudi, de quin llatí prové la llengua catalana?",
   "opcions": [
    "Del llatí culte o literari",
@@ -66,14 +61,12 @@
   "correcta": "B",
   "explicacio": "El català és una llengua romànica que prové del llatí popular, parlat, portat al territori per soldats i mercaders, i no pas del llatí culte o literari.",
   "font": "Guia d'estudi (juny 2026), tema A.4, Idees força, p. 54",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-A-TG-005",
   "ambit": "A",
+  "tema": "A.5",
   "enunciat": "Segons la Guia d'estudi i les esmenes de setembre de 2026, com s'organitza administrativament Catalunya?",
   "opcions": [
    "Vuit vegueries, 42 comarques i l'Aran, i 947 municipis",
@@ -83,15 +76,13 @@
   ],
   "correcta": "A",
   "explicacio": "Catalunya s'organitza en vuit vegueries, 42 comarques i l'Aran, que és una entitat territorial singular, i 947 municipis. L'esmena de setembre de 2026 hi afegeix l'Aran.",
-  "font": "Guia d'estudi (juny 2026), tema A.5, Idees força, p. 66, amb esmenes de setembre de 2026 a la guia d'estudi",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "font": "Guia d'estudi (juny 2026), tema A.5, Idees força, p. 66, amb esmenes de setembre de 2026 a la Guia d'estudi",
+  "estat": "aprovada"
  },
  {
   "id": "MOS-A-TG-006",
   "ambit": "A",
+  "tema": "A.6",
   "enunciat": "Quins són els tres grans models de convivència que diferencien les ciències socials en societats que reben fluxos migratoris?",
   "opcions": [
    "Integració, segregació i exclusió",
@@ -102,14 +93,12 @@
   "correcta": "B",
   "explicacio": "Les ciències socials diferencien tres grans models: l'assimilació, el melting pot (gresol cultural) i el pluralisme cultural.",
   "font": "Guia d'estudi (juny 2026), tema A.6, Idees força, p. 81",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-A-TG-007",
   "ambit": "A",
+  "tema": "A.1",
   "enunciat": "Amb quin nom es coneixia el territori de frontera amb els sarraïns on es van enfortir els comtats catalans sota domini franc?",
   "opcions": [
    "Septimània",
@@ -120,14 +109,12 @@
   "correcta": "C",
   "explicacio": "Els comtats catalans es van enfortir sota el domini franc com a territori de frontera amb els sarraïns, que rebia el nom de Marca Hispànica.",
   "font": "Guia d'estudi (juny 2026), tema A.1, Idees força, p. 19",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-A-TG-008",
   "ambit": "A",
+  "tema": "A.3",
   "enunciat": "Segons la Guia d'estudi, quina va ser l'actuació de la policia a Catalunya durant la Guerra Civil?",
   "opcions": [
    "Va ser fidel al Govern de la Generalitat davant l'aixecament militar",
@@ -138,14 +125,12 @@
   "correcta": "A",
   "explicacio": "Durant la Guerra Civil la policia es va veure immersa en les vicissituds històriques i va ser fidel al Govern de la Generalitat durant l'aixecament militar colpista.",
   "font": "Guia d'estudi (juny 2026), tema A.3, Idees força, p. 38",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-A-TG-009",
   "ambit": "A",
+  "tema": "A.7",
   "enunciat": "Segons la Guia d'estudi, quins conceptes clau permet garantir la signatura electrònica en les comunicacions electròniques?",
   "opcions": [
    "L'autenticitat, la integritat i el no repudi",
@@ -156,14 +141,12 @@
   "correcta": "A",
   "explicacio": "Gràcies a la signatura electrònica és possible garantir l'autenticitat, la integritat i el no repudi en el si de les comunicacions electròniques.",
   "font": "Guia d'estudi (juny 2026), tema A.7, Idees força, p. 92",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-A-TG-010",
   "ambit": "A",
+  "tema": "A.1",
   "enunciat": "La derrota militar de l'11 de setembre de 1714, que va suposar la pèrdua de les llibertats col·lectives de Catalunya, es produeix en el marc de quina guerra?",
   "opcions": [
    "La Guerra dels Segadors",
@@ -174,14 +157,12 @@
   "correcta": "C",
   "explicacio": "La pèrdua de les llibertats col·lectives és conseqüència de la derrota de l'11 de setembre de 1714 en la Guerra de Successió, originada per la mort sense descendència de Carles II.",
   "font": "Guia d'estudi (juny 2026), tema A.1, Idees força, p. 19",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-A-TG-011",
   "ambit": "A",
+  "tema": "A.2",
   "enunciat": "Amb quin nom es coneix el moviment de recuperació cultural del segle xix que pretén recuperar la consciència diferencial catalana a través de la cultura?",
   "opcions": [
    "El Noucentisme",
@@ -192,14 +173,12 @@
   "correcta": "B",
   "explicacio": "Paral·lelament al catalanisme polític, al segle xix apareix la Renaixença, un moviment de recuperació cultural que pretén recuperar la consciència diferencial catalana a través de la cultura.",
   "font": "Guia d'estudi (juny 2026), tema A.2, Idees força, p. 30",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-A-TG-012",
   "ambit": "A",
+  "tema": "A.4",
   "enunciat": "Segons la Guia d'estudi, quin rei català va ser el primer a intuir l'estret lligam entre el poder i la llengua?",
   "opcions": [
    "Jaume I",
@@ -210,14 +189,12 @@
   "correcta": "C",
   "explicacio": "Pere el Cerimoniós va ser el primer rei català que va intuir l'estret lligam entre el poder i la llengua, una interrelació que s'estendrà per tots els territoris de la Corona.",
   "font": "Guia d'estudi (juny 2026), tema A.4, Idees força, p. 54",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-A-TG-013",
   "ambit": "A",
+  "tema": "A.3",
   "enunciat": "En quin any es va formar la Guàrdia Urbana de Barcelona, segons la Guia d'estudi?",
   "opcions": [
    "El 1714",
@@ -228,14 +205,12 @@
   "correcta": "D",
   "explicacio": "El desenvolupament de les guàrdies urbanes va ser important a partir del segle xix amb el creixement urbanístic, i en destaca la formació de la Guàrdia Urbana de Barcelona el 1843.",
   "font": "Guia d'estudi (juny 2026), tema A.3, Idees força, p. 38",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-A-TG-014",
   "ambit": "A",
+  "tema": "A.1",
   "enunciat": "Quines institucions polítiques catalanes neixen al segle xiv, segons la Guia d'estudi?",
   "opcions": [
    "El Parlament de Catalunya i la Mancomunitat",
@@ -246,14 +221,12 @@
   "correcta": "D",
   "explicacio": "Al segle xiv neixen les Corts Catalanes, amb funcions legislatives, i la Diputació del General o Generalitat, amb tasques executives, així com el Consell de Cent. La Mancomunitat és del segle xx.",
   "font": "Guia d'estudi (juny 2026), tema A.1, Idees força, p. 19",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-B-TG-001",
   "ambit": "B",
+  "tema": "B.1",
   "enunciat": "Quina és la norma institucional bàsica de la Comunitat Autònoma de Catalunya?",
   "opcions": [
    "La Constitució espanyola",
@@ -264,14 +237,12 @@
   "correcta": "B",
   "explicacio": "L'Estatut d'autonomia de Catalunya és la norma institucional bàsica de la Comunitat Autònoma de Catalunya.",
   "font": "Guia d'estudi (juny 2026), tema B.1, Idees força, p. 106",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-B-TG-002",
   "ambit": "B",
+  "tema": "B.2",
   "enunciat": "Quina majoria cal en la primera votació del Parlament per elegir el president o presidenta de la Generalitat?",
   "opcions": [
    "Majoria simple",
@@ -282,14 +253,12 @@
   "correcta": "B",
   "explicacio": "El president o presidenta és elegit pel Parlament entre els seus membres per majoria absoluta en primera votació, o per majoria simple al cap de 48 hores.",
   "font": "Guia d'estudi (juny 2026), tema B.2, Idees força, p. 117",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-B-TG-003",
   "ambit": "B",
+  "tema": "B.3",
   "enunciat": "Segons la Guia d'estudi, quines són les característiques de l'ordenament jurídic espanyol?",
   "opcions": [
    "Unitat, rigidesa, jerarquia, publicitat i plenitud",
@@ -300,14 +269,12 @@
   "correcta": "C",
   "explicacio": "Les característiques de l'ordenament jurídic espanyol són: unitat, coherència, plenitud, dinamisme i pluralitat.",
   "font": "Guia d'estudi (juny 2026), tema B.3, Idees força, p. 127",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-B-TG-004",
   "ambit": "B",
+  "tema": "B.4",
   "enunciat": "Segons la Guia d'estudi, quina és la garantia institucional per a la protecció dels drets?",
   "opcions": [
    "El recurs d'empara constitucional",
@@ -318,14 +285,12 @@
   "correcta": "D",
   "explicacio": "Les garanties són normatives (vinculació dels poders públics, reserva de llei, rigidesa de la CE), institucionals (el Defensor del Poble) i jurisdiccionals (els recursos d'empara).",
   "font": "Guia d'estudi (juny 2026), tema B.4, Idees força, p. 141",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-B-TG-005",
   "ambit": "B",
+  "tema": "B.5",
   "enunciat": "Quins són els òrgans constitucionals essencials per a l'existència de l'Estat, segons la Guia d'estudi?",
   "opcions": [
    "El Tribunal de Comptes, el Consell d'Estat i el Govern",
@@ -336,14 +301,12 @@
   "correcta": "C",
   "explicacio": "Són òrgans constitucionals la Corona, les Corts Generals i el Govern. El Tribunal de Comptes i el Consell d'Estat són òrgans auxiliars.",
   "font": "Guia d'estudi (juny 2026), tema B.5, Idees força, p. 148",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-B-TG-006",
   "ambit": "B",
+  "tema": "B.6",
   "enunciat": "Quin és l'òrgan de govern del poder judicial?",
   "opcions": [
    "El Tribunal Suprem",
@@ -354,14 +317,12 @@
   "correcta": "D",
   "explicacio": "El Consell General del Poder Judicial (CGPJ) és l'òrgan de govern del poder judicial, amb funcions de nomenaments, ascensos, inspecció i règim disciplinari de jutges i magistrats.",
   "font": "Guia d'estudi (juny 2026), tema B.6, Idees força, p. 157",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-B-TG-007",
   "ambit": "B",
+  "tema": "B.1",
   "enunciat": "Segons la Guia d'estudi, en quins àmbits exerceix les seves funcions la Policia de la Generalitat - Mossos d'Esquadra?",
   "opcions": [
    "Només en seguretat ciutadana i trànsit",
@@ -372,14 +333,12 @@
   "correcta": "C",
   "explicacio": "La PG-ME exerceix les funcions en els àmbits de la seguretat pública i l'ordre públic, la policia administrativa, i la policia judicial i la investigació criminal.",
   "font": "Guia d'estudi (juny 2026), tema B.1, Idees força, p. 106",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-B-TG-008",
   "ambit": "B",
+  "tema": "B.2",
   "enunciat": "Quina d'aquestes institucions NO és una institució catalana de rellevància estatutària?",
   "opcions": [
    "El Defensor del Poble",
@@ -390,14 +349,12 @@
   "correcta": "A",
   "explicacio": "Les institucions de rellevància estatutària són el Consell de Garanties Estatutàries, el Síndic de Greuges, la Sindicatura de Comptes i el Consell de l'Audiovisual. El Defensor del Poble és estatal.",
   "font": "Guia d'estudi (juny 2026), tema B.2, Idees força, p. 117",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-B-TG-009",
   "ambit": "B",
+  "tema": "B.3",
   "enunciat": "Quin article de la Constitució espanyola regula les lleis orgàniques?",
   "opcions": [
    "L'article 81",
@@ -408,14 +365,12 @@
   "correcta": "A",
   "explicacio": "La distinció entre llei ordinària i llei orgànica es basa en la matèria que regulen i en el procediment d'aprovació, modificació i derogació, segons l'article 81 de la CE.",
   "font": "Guia d'estudi (juny 2026), tema B.3, Idees força, p. 127",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-B-TG-010",
   "ambit": "B",
+  "tema": "B.4",
   "enunciat": "En quines categories es poden classificar els drets constitucionals previstos a la Constitució, segons la Guia d'estudi?",
   "opcions": [
    "Drets civils, polítics i de tercera generació",
@@ -426,14 +381,12 @@
   "correcta": "B",
   "explicacio": "Els drets constitucionals previstos a la CE poden classificar-se en drets personals, drets de participació, i drets econòmics i socials.",
   "font": "Guia d'estudi (juny 2026), tema B.4, Idees força, p. 141",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-B-TG-011",
   "ambit": "B",
+  "tema": "B.5",
   "enunciat": "Quina de les cambres de les Corts Generals és la de representació territorial?",
   "opcions": [
    "El Senat",
@@ -444,14 +397,12 @@
   "correcta": "A",
   "explicacio": "El Senat és la cambra de representació territorial. El Congrés dels Diputats representa l'Estat atenent criteris de població.",
   "font": "Guia d'estudi (juny 2026), tema B.5, Idees força, p. 148",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-B-TG-012",
   "ambit": "B",
+  "tema": "B.6",
   "enunciat": "Com és nomenat el Fiscal General de l'Estat?",
   "opcions": [
    "Pel rei, a proposta del Govern, després d'escoltar el CGPJ",
@@ -462,14 +413,12 @@
   "correcta": "A",
   "explicacio": "El Fiscal General de l'Estat és nomenat pel rei a proposta del Govern, després d'haver escoltat el CGPJ, entre juristes de reconeguda competència.",
   "font": "Guia d'estudi (juny 2026), tema B.6, Idees força, p. 157",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-B-TG-013",
   "ambit": "B",
+  "tema": "B.2",
   "enunciat": "De quines prerrogatives gaudeixen els diputats del Parlament de Catalunya?",
   "opcions": [
    "Inviolabilitat, irresponsabilitat i mandat imperatiu",
@@ -480,14 +429,12 @@
   "correcta": "D",
   "explicacio": "Per assegurar la independència del Parlament, els diputats gaudeixen de tres prerrogatives: la inviolabilitat, la immunitat i el fur; i no estan sotmesos a mandat imperatiu.",
   "font": "Guia d'estudi (juny 2026), tema B.2, Idees força, p. 117",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-B-TG-014",
   "ambit": "B",
+  "tema": "B.8",
   "enunciat": "Quants membres integren la Comissió Europea, segons la Guia d'estudi?",
   "opcions": [
    "15 membres",
@@ -498,14 +445,12 @@
   "correcta": "C",
   "explicacio": "La Comissió Europea és un òrgan independent dels estats membres que vetlla pels interessos comunitaris i està integrada per vint-i-set membres.",
   "font": "Guia d'estudi (juny 2026), tema B.8, Idees força, p. 176",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-C-TG-001",
   "ambit": "C",
+  "tema": "C.2",
   "enunciat": "Quin organisme és l'encarregat d'estudiar la selecció i el procés formatiu exigible als cossos de policia?",
   "opcions": [
    "L'Institut de Seguretat Pública de Catalunya",
@@ -516,14 +461,12 @@
   "correcta": "A",
   "explicacio": "L'ISPC és l'encarregat d'estudiar la selecció i el procés formatiu exigible als cossos de policia i al personal de protecció civil, medi natural, incendis i salvaments.",
   "font": "Guia d'estudi (juny 2026), tema C.2, Idees força, p. 203",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-C-TG-002",
   "ambit": "C",
+  "tema": "C.3",
   "enunciat": "Quin article de l'Estatut estableix que pertoca a la Generalitat el comandament suprem de la policia autònoma i la coordinació de les policies locals?",
   "opcions": [
    "L'article 150.2",
@@ -534,14 +477,12 @@
   "correcta": "D",
   "explicacio": "L'article 164.2 de l'Estatut estableix que pertoca a la Generalitat el comandament suprem de la policia autònoma i la coordinació de l'actuació de les policies locals.",
   "font": "Guia d'estudi (juny 2026), tema C.3, Idees força, p. 220",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-C-TG-003",
   "ambit": "C",
+  "tema": "C.4",
   "enunciat": "Segons la Llei orgànica 2/1986, com es defineixen els cossos policials autonòmics?",
   "opcions": [
    "Instituts armats de naturalesa militar amb organització jerarquitzada",
@@ -552,14 +493,12 @@
   "correcta": "D",
   "explicacio": "Els cossos policials autonòmics són instituts armats de naturalesa civil amb organització jerarquitzada.",
   "font": "Guia d'estudi (juny 2026), tema C.4, Idees força, p. 235",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-C-TG-004",
   "ambit": "C",
+  "tema": "C.1",
   "enunciat": "Segons la Guia d'estudi, de quin caràcter és la responsabilitat de la Generalitat en matèria de seguretat?",
   "opcions": [
    "Sectorial, limitada a les grans ciutats",
@@ -570,14 +509,12 @@
   "correcta": "B",
   "explicacio": "La responsabilitat de la Generalitat és territorial: s'estén a tot el territori de Catalunya i ha de mantenir nivells i serveis de seguretat homogenis a tot el territori.",
   "font": "Guia d'estudi (juny 2026), tema C.1, Idees força, p. 182",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-C-TG-005",
   "ambit": "C",
+  "tema": "C.3",
   "enunciat": "Quin òrgan coordina les forces i cossos de seguretat de l'Estat i la Policia de la Generalitat - Mossos d'Esquadra?",
   "opcions": [
    "La Junta Local de Seguretat",
@@ -588,14 +525,12 @@
   "correcta": "C",
   "explicacio": "La coordinació entre la Generalitat i el Govern de l'Estat s'articula a través de la Junta de Seguretat de Catalunya, que coordina les FCSE i la PG-ME.",
   "font": "Guia d'estudi (juny 2026), tema C.3, Idees força, p. 220",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-C-TG-006",
   "ambit": "C",
+  "tema": "C.4",
   "enunciat": "Segons la Guia d'estudi, d'acord amb quins principis ha d'utilitzar la policia els recursos coactius?",
   "opcions": [
    "Oportunitat, proporcionalitat i congruència",
@@ -606,14 +541,12 @@
   "correcta": "A",
   "explicacio": "La policia ha d'utilitzar els recursos coactius només en situacions extremes i amb una aplicació escrupolosa dels principis d'oportunitat, proporcionalitat i congruència.",
   "font": "Guia d'estudi (juny 2026), tema C.4, Idees força, p. 235",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-C-TG-007",
   "ambit": "C",
+  "tema": "C.2",
   "enunciat": "Quina naturalesa té el Servei Català de Trànsit?",
   "opcions": [
    "Una empresa pública de la Generalitat",
@@ -624,14 +557,12 @@
   "correcta": "C",
   "explicacio": "El Servei Català de Trànsit és un organisme autònom de caràcter administratiu adscrit al Departament d'Interior i Seguretat Pública.",
   "font": "Guia d'estudi (juny 2026), tema C.2, Idees força, p. 203",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-C-TG-008",
   "ambit": "C",
+  "tema": "C.3",
   "enunciat": "Quina funció té la Comissió de Policia de Catalunya?",
   "opcions": [
    "Informar els projectes de coordinació que ha d'aprovar el Govern",
@@ -642,14 +573,12 @@
   "correcta": "A",
   "explicacio": "La Comissió de Policia de Catalunya és un òrgan consultiu que té com a funció elaborar informes dels projectes de coordinació que hagi d'aprovar el Govern de la Generalitat.",
   "font": "Guia d'estudi (juny 2026), tema C.3, Idees força, p. 220",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-C-TG-009",
   "ambit": "C",
+  "tema": "C.4",
   "enunciat": "Quina llei té per objecte establir els principis d'actuació, les funcions i el règim estatutari de la Policia de la Generalitat - Mossos d'Esquadra?",
   "opcions": [
    "La Llei 4/2003",
@@ -660,14 +589,12 @@
   "correcta": "C",
   "explicacio": "La Llei 10/1994 estableix els principis d'actuació, les funcions i el règim funcionarial i estatutari dels membres de la PG-ME, i l'organització de la seguretat pública.",
   "font": "Guia d'estudi (juny 2026), tema C.4, Idees força, p. 235",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-C-TG-010",
   "ambit": "C",
+  "tema": "C.1",
   "enunciat": "Quin d'aquests àmbits forma part de la competència de la Generalitat en protecció de persones i béns i manteniment de l'ordre públic?",
   "opcions": [
    "La defensa nacional",
@@ -678,14 +605,12 @@
   "correcta": "D",
   "explicacio": "Aquesta competència inclou protecció civil i emergències, joc i espectacles, seguretat privada, policia, seguretat ciutadana, i trànsit i seguretat viària.",
   "font": "Guia d'estudi (juny 2026), tema C.1, Idees força, p. 182",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-C-TG-011",
   "ambit": "C",
+  "tema": "C.2",
   "enunciat": "Per quina via es va fer la transferència de competències executives en matèria de trànsit a la Generalitat?",
   "opcions": [
    "Per l'article 149.1 de la Constitució",
@@ -696,14 +621,12 @@
   "correcta": "B",
   "explicacio": "La transferència es va fer per la via de l'article 150.2 de la CE, mitjançant la llei orgànica de transferència de competències executives en matèria de trànsit.",
   "font": "Guia d'estudi (juny 2026), tema C.2, Idees força, p. 203",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-C-TG-012",
   "ambit": "C",
+  "tema": "C.5",
   "enunciat": "Quina recomanació del Consell d'Europa aconsella als estats membres seguir el Codi europeu d'ètica de la policia?",
   "opcions": [
    "La Recomanació REC(1999)5",
@@ -714,14 +637,12 @@
   "correcta": "B",
   "explicacio": "El Consell d'Europa, a la Recomanació REC(2001)10, aconsella als estats membres seguir el Codi europeu d'ètica de la policia.",
   "font": "Guia d'estudi (juny 2026), tema C.5, Idees força, p. 241",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-C-TG-013",
   "ambit": "C",
+  "tema": "C.3",
   "enunciat": "Quina llei posa les bases d'un model de seguretat fonamentat en la prevenció, la participació i la implicació dels serveis públics i privats?",
   "opcions": [
    "La Llei orgànica 2/1986",
@@ -732,14 +653,12 @@
   "correcta": "B",
   "explicacio": "La Llei 4/2003, de 7 d'abril, posa les bases d'un model de seguretat fonamentat en la prevenció, la participació i la implicació de serveis públics, privats i de la societat civil.",
   "font": "Guia d'estudi (juny 2026), tema C.3, Idees força, p. 220",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-C-TG-014",
   "ambit": "C",
+  "tema": "C.5",
   "enunciat": "Segons la Guia d'estudi, què és el Codi d'ètica de la Policia de Catalunya?",
   "opcions": [
    "Un reglament disciplinari amb sancions",
@@ -750,14 +669,12 @@
   "correcta": "D",
   "explicacio": "El Codi no reglamenta pràctiques concretes: és una eina pedagògica i inspiradora que identifica els mínims ètics comuns, principis, valors i competències de la funció policial.",
   "font": "Guia d'estudi (juny 2026), tema C.5, Idees força, p. 241",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-D-TG-001",
   "ambit": "D",
+  "tema": "A.2",
   "enunciat": "Des de quina data és president de la Generalitat Salvador Illa, segons les esmenes de setembre de 2026 a la Guia d'estudi?",
   "opcions": [
    "Des del 10 d'agost de 2024",
@@ -768,14 +685,12 @@
   "correcta": "A",
   "explicacio": "Segons les esmenes, Salvador Illa és president de la Generalitat des del 10 d'agost de 2024.",
   "font": "Esmenes de setembre de 2026 a la Guia d'estudi, tema A.2, punt 11 de les Idees força",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-D-TG-002",
   "ambit": "D",
+  "tema": "B.8",
   "enunciat": "Quants diputats té actualment el Parlament Europeu, segons les esmenes de setembre de 2026?",
   "opcions": [
    "705 diputats",
@@ -786,14 +701,12 @@
   "correcta": "C",
   "explicacio": "Amb la sortida del Regne Unit, el Parlament Europeu està format actualment per 720 diputats. La xifra anterior de la Guia (705) queda corregida.",
   "font": "Esmenes de setembre de 2026 a la Guia d'estudi, tema B.8",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-D-TG-003",
   "ambit": "D",
+  "tema": "A.2",
   "enunciat": "Entre quines dates va ser president de la Generalitat Pere Aragonès, segons les esmenes de setembre de 2026?",
   "opcions": [
    "Del 17 de maig de 2018 al 28 de setembre de 2020",
@@ -804,14 +717,12 @@
   "correcta": "B",
   "explicacio": "Pere Aragonès va ser president del 24 de maig de 2021 al 10 d'agost de 2024. Les altres dates corresponen a Torra i a Puigdemont, o no són de cap mandat.",
   "font": "Esmenes de setembre de 2026 a la Guia d'estudi, tema A.2, punt 11 de les Idees força",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-D-TG-004",
   "ambit": "D",
+  "tema": "A.2",
   "enunciat": "Segons les esmenes de setembre de 2026, en quina data va començar el mandat de Joaquim Torra com a president de la Generalitat?",
   "opcions": [
    "El 14 de maig de 2018",
@@ -822,14 +733,12 @@
   "correcta": "B",
   "explicacio": "L'esmena corregeix la data: Joaquim Torra va ser president del 17 de maig de 2018 fins al 28 de setembre de 2020 (la Guia deia 14 de maig).",
   "font": "Esmenes de setembre de 2026 a la Guia d'estudi, tema A.2, punt 11 de les Idees força",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-D-TG-005",
   "ambit": "D",
+  "tema": "B.8",
   "enunciat": "Quants diputats del Parlament Europeu corresponen a Espanya, segons les esmenes de setembre de 2026?",
   "opcions": [
    "54 diputats",
@@ -840,14 +749,12 @@
   "correcta": "D",
   "explicacio": "Dels 720 diputats del Parlament Europeu, 60 corresponen a Espanya. La Guia deia 59 abans de l'esmena.",
   "font": "Esmenes de setembre de 2026 a la Guia d'estudi, tema B.8",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  },
  {
   "id": "MOS-D-TG-006",
   "ambit": "D",
+  "tema": "A.5",
   "enunciat": "Segons les esmenes de setembre de 2026, com es considera l'Aran en l'organització territorial de Catalunya?",
   "opcions": [
    "Com una entitat territorial singular, a més de les 42 comarques",
@@ -858,9 +765,6 @@
   "correcta": "A",
   "explicacio": "Les esmenes estableixen que Catalunya té 42 comarques i l'Aran, que és una entitat territorial singular.",
   "font": "Esmenes de setembre de 2026 a la Guia d'estudi, tema A.5",
-  "dificultat": "mitjana",
-  "origen": "Pròpia",
-  "estat": "aprovada",
-  "creada": "2026-12-16"
+  "estat": "aprovada"
  }
 ]

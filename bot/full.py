@@ -37,7 +37,11 @@ def _lletra(i):
 def _files(ses):
     r = ses.get(API + FULL_ID + "/values/" + f"{PESTANYA}!A{FILA_CAPCALERA}:AZ", timeout=60)
     r.raise_for_status()
-    valors = r.json().get("values", [])
+    return files_de(r.json().get("values", []))
+
+
+def files_de(valors):
+    """valors: files del rang Preguntes!A2:AM (la primera és la capçalera)."""
     capcalera = [c.strip() for c in valors[0]]
     files = []
     for n, fila in enumerate(valors[1:], start=FILA_CAPCALERA + 1):
@@ -48,7 +52,10 @@ def _files(ses):
 
 def llegir(ses):
     """Retorna les preguntes del full en el format intern del bot."""
-    _, files = _files(ses)
+    return convertir(_files(ses)[1])
+
+
+def convertir(files):
     banc = []
     for _, f in files:
         if not f.get("ID"):

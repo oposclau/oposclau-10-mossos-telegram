@@ -37,9 +37,13 @@ Mai s'escriuen tokens, sessions ni contrasenyes al codi, a xats o a documents.
 
 ## Banc de preguntes
 
-El bot llegeix el banc mestre de l'àrea 14: el full de Google *2026-12-16_Mossos_Banc-de-preguntes_v1*, pestanya «Preguntes» (Drive › Oposclau_mossos › Banc de preguntes). Només publica les files amb Estat = aprovada i Apta Telegram = Sí que encara no ha publicat. Quan publica una pregunta, n'omple «Telegram · data» i «Telegram · núm.».
+El banc mestre és el full de Google de l'àrea 14 *2026-12-16_Mossos_Banc-de-preguntes_v1*, pestanya «Preguntes» (Drive › Oposclau_mossos › Banc de preguntes). El bot només publica les files amb Estat = aprovada i Apta Telegram = Sí que encara no ha publicat.
 
-Per llegir-lo fa servir un compte de servei de Google: el secret `GOOGLE_SA_JSON` conté la seva clau JSON, i el full està compartit amb el correu del compte com a editor. Si el secret no hi és o el full no respon, el bot fa servir `preguntes/banc.json` i obre un avís.
+Cada dia a les 6:4x (Madrid), abans de la publicació, una tasca programada de Claude:
+1. descarrega el full i executa `python -m bot.sincronitza full.xlsx`, que reescriu `preguntes/banc.json` amb el contingut del full i calcula a `estat/anotacions.json` les cel·les «Telegram · data» i «Telegram · núm.» per omplir;
+2. omple aquestes cel·les al full i fa commit i push dels canvis.
+
+Opcional: si es configura el secret `GOOGLE_SA_JSON` (clau d'un compte de servei amb accés d'editor al full), el bot llegeix i anota el full directament i la tasca deixa de ser imprescindible.
 
 ## Format de `preguntes/banc.json` (còpia de reserva)
 

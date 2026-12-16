@@ -105,7 +105,6 @@ def llegir_banc():
     """Banc mestre de Google Sheets (àrea 14); si no està connectat, preguntes/banc.json."""
     ses = full.sessio()
     if ses is None:
-        print("Avís: GOOGLE_SA_JSON no configurat; es fa servir preguntes/banc.json.")
         return json.loads(BANC.read_text(encoding="utf-8"))
     try:
         banc = full.llegir(ses)
