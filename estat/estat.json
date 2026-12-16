@@ -16,8 +16,8 @@
    "num": 1,
    "topic": "A",
    "data": "2026-12-07",
-   "enquesta": 21,
-   "resposta": 22
+   "enquesta": 104,
+   "resposta": 105
   },
   {
    "id": "MOS-A-TG-002",
@@ -25,8 +25,8 @@
    "num": 2,
    "topic": "A",
    "data": "2026-12-08",
-   "enquesta": 23,
-   "resposta": 24
+   "enquesta": 106,
+   "resposta": 107
   },
   {
    "id": "MOS-A-TG-003",
@@ -34,8 +34,8 @@
    "num": 3,
    "topic": "A",
    "data": "2026-12-09",
-   "enquesta": 25,
-   "resposta": 26
+   "enquesta": 108,
+   "resposta": 109
   },
   {
    "id": "MOS-A-TG-004",
@@ -43,8 +43,8 @@
    "num": 4,
    "topic": "A",
    "data": "2026-12-10",
-   "enquesta": 27,
-   "resposta": 28
+   "enquesta": 110,
+   "resposta": 111
   },
   {
    "id": "MOS-A-TG-005",
@@ -52,8 +52,8 @@
    "num": 5,
    "topic": "A",
    "data": "2026-12-11",
-   "enquesta": 29,
-   "resposta": 30
+   "enquesta": 112,
+   "resposta": 113
   },
   {
    "id": "MOS-A-TG-006",
@@ -61,8 +61,8 @@
    "num": 6,
    "topic": "A",
    "data": "2026-12-12",
-   "enquesta": 31,
-   "resposta": 32
+   "enquesta": 114,
+   "resposta": 115
   },
   {
    "id": "MOS-A-TG-007",
@@ -70,8 +70,8 @@
    "num": 7,
    "topic": "A",
    "data": "2026-12-13",
-   "enquesta": 33,
-   "resposta": 34
+   "enquesta": 116,
+   "resposta": 117
   },
   {
    "id": "MOS-A-TG-008",
@@ -79,8 +79,8 @@
    "num": 8,
    "topic": "A",
    "data": "2026-12-14",
-   "enquesta": 35,
-   "resposta": 36
+   "enquesta": 118,
+   "resposta": 119
   },
   {
    "id": "MOS-A-TG-009",
@@ -88,8 +88,8 @@
    "num": 9,
    "topic": "A",
    "data": "2026-12-15",
-   "enquesta": 37,
-   "resposta": 38
+   "enquesta": 120,
+   "resposta": 121
   },
   {
    "id": "MOS-B-TG-001",
@@ -97,8 +97,8 @@
    "num": 1,
    "topic": "B",
    "data": "2026-12-07",
-   "enquesta": 39,
-   "resposta": 40
+   "enquesta": 122,
+   "resposta": 123
   },
   {
    "id": "MOS-B-TG-002",
@@ -106,8 +106,8 @@
    "num": 2,
    "topic": "B",
    "data": "2026-12-08",
-   "enquesta": 41,
-   "resposta": 42
+   "enquesta": 124,
+   "resposta": 125
   },
   {
    "id": "MOS-B-TG-003",
@@ -115,8 +115,8 @@
    "num": 3,
    "topic": "B",
    "data": "2026-12-09",
-   "enquesta": 43,
-   "resposta": 44
+   "enquesta": 126,
+   "resposta": 127
   },
   {
    "id": "MOS-B-TG-004",
@@ -124,8 +124,8 @@
    "num": 4,
    "topic": "B",
    "data": "2026-12-10",
-   "enquesta": 45,
-   "resposta": 46
+   "enquesta": 128,
+   "resposta": 129
   },
   {
    "id": "MOS-B-TG-005",
@@ -133,8 +133,8 @@
    "num": 5,
    "topic": "B",
    "data": "2026-12-11",
-   "enquesta": 47,
-   "resposta": 48
+   "enquesta": 130,
+   "resposta": 131
   },
   {
    "id": "MOS-B-TG-006",
@@ -142,8 +142,8 @@
    "num": 6,
    "topic": "B",
    "data": "2026-12-12",
-   "enquesta": 49,
-   "resposta": 50
+   "enquesta": 132,
+   "resposta": 133
   },
   {
    "id": "MOS-B-TG-007",
@@ -151,8 +151,8 @@
    "num": 7,
    "topic": "B",
    "data": "2026-12-13",
-   "enquesta": 51,
-   "resposta": 52
+   "enquesta": 134,
+   "resposta": 135
   },
   {
    "id": "MOS-B-TG-008",
@@ -160,8 +160,8 @@
    "num": 8,
    "topic": "B",
    "data": "2026-12-14",
-   "enquesta": 53,
-   "resposta": 54
+   "enquesta": 136,
+   "resposta": 137
   },
   {
    "id": "MOS-B-TG-009",
@@ -169,8 +169,8 @@
    "num": 9,
    "topic": "B",
    "data": "2026-12-15",
-   "enquesta": 55,
-   "resposta": 57
+   "enquesta": 138,
+   "resposta": 139
   },
   {
    "id": "MOS-C-TG-001",
@@ -178,8 +178,8 @@
    "num": 1,
    "topic": "C",
    "data": "2026-12-07",
-   "enquesta": 58,
-   "resposta": 59
+   "enquesta": 140,
+   "resposta": 141
   },
   {
    "id": "MOS-C-TG-002",
@@ -187,8 +187,8 @@
    "num": 2,
    "topic": "C",
    "data": "2026-12-08",
-   "enquesta": 60,
-   "resposta": 61
+   "enquesta": 142,
+   "resposta": 143
   },
   {
    "id": "MOS-C-TG-003",
@@ -196,8 +196,8 @@
    "num": 3,
    "topic": "C",
    "data": "2026-12-09",
-   "enquesta": 62,
-   "resposta": 63
+   "enquesta": 144,
+   "resposta": 145
   },
   {
    "id": "MOS-C-TG-004",
@@ -205,8 +205,8 @@
    "num": 4,
    "topic": "C",
    "data": "2026-12-10",
-   "enquesta": 64,
-   "resposta": 65
+   "enquesta": 146,
+   "resposta": 147
   },
   {
    "id": "MOS-C-TG-005",
@@ -214,8 +214,8 @@
    "num": 5,
    "topic": "C",
    "data": "2026-12-11",
-   "enquesta": 66,
-   "resposta": 67
+   "enquesta": 148,
+   "resposta": 149
   },
   {
    "id": "MOS-C-TG-006",
@@ -223,8 +223,8 @@
    "num": 6,
    "topic": "C",
    "data": "2026-12-12",
-   "enquesta": 68,
-   "resposta": 69
+   "enquesta": 150,
+   "resposta": 151
   },
   {
    "id": "MOS-C-TG-007",
@@ -232,8 +232,8 @@
    "num": 7,
    "topic": "C",
    "data": "2026-12-13",
-   "enquesta": 70,
-   "resposta": 71
+   "enquesta": 152,
+   "resposta": 153
   },
   {
    "id": "MOS-C-TG-008",
@@ -241,8 +241,8 @@
    "num": 8,
    "topic": "C",
    "data": "2026-12-14",
-   "enquesta": 72,
-   "resposta": 73
+   "enquesta": 154,
+   "resposta": 155
   },
   {
    "id": "MOS-C-TG-009",
@@ -250,8 +250,8 @@
    "num": 9,
    "topic": "C",
    "data": "2026-12-15",
-   "enquesta": 74,
-   "resposta": 75
+   "enquesta": 156,
+   "resposta": 157
   },
   {
    "id": "MOS-D-TG-001",
@@ -259,8 +259,8 @@
    "num": 1,
    "topic": "D",
    "data": "2026-12-07",
-   "enquesta": 76,
-   "resposta": 77
+   "enquesta": 158,
+   "resposta": 159
   },
   {
    "id": "MOS-D-TG-002",
@@ -268,8 +268,8 @@
    "num": 2,
    "topic": "D",
    "data": "2026-12-09",
-   "enquesta": 78,
-   "resposta": 79
+   "enquesta": 160,
+   "resposta": 161
   },
   {
    "id": "MOS-D-TG-003",
@@ -277,8 +277,8 @@
    "num": 3,
    "topic": "D",
    "data": "2026-12-11",
-   "enquesta": 80,
-   "resposta": 81
+   "enquesta": 162,
+   "resposta": 163
   },
   {
    "id": "MOS-D-TG-004",
@@ -286,8 +286,8 @@
    "num": 4,
    "topic": "D",
    "data": "2026-12-14",
-   "enquesta": 82,
-   "resposta": 83
+   "enquesta": 164,
+   "resposta": 165
   },
   {
    "id": "MOS-A-TG-010",
@@ -295,8 +295,8 @@
    "num": 10,
    "topic": "dia",
    "data": "2026-12-16",
-   "enquesta": 84,
-   "resposta": 85
+   "enquesta": 166,
+   "resposta": 167
   },
   {
    "id": "MOS-B-TG-010",
@@ -304,8 +304,8 @@
    "num": 10,
    "topic": "dia",
    "data": "2026-12-16",
-   "enquesta": 86,
-   "resposta": 87
+   "enquesta": 168,
+   "resposta": 169
   },
   {
    "id": "MOS-C-TG-010",
@@ -313,8 +313,8 @@
    "num": 10,
    "topic": "dia",
    "data": "2026-12-16",
-   "enquesta": 88,
-   "resposta": 89
+   "enquesta": 170,
+   "resposta": 171
   },
   {
    "id": "MOS-D-TG-005",
@@ -322,8 +322,8 @@
    "num": 5,
    "topic": "dia",
    "data": "2026-12-16",
-   "enquesta": 90,
-   "resposta": 91
+   "enquesta": 172,
+   "resposta": 173
   }
  ],
  "usades": [
