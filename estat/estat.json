@@ -10,8 +10,365 @@
   "xat": 16,
   "info": 17
  },
- "publicades": [],
- "usades": [],
- "comptador": {},
- "darrer_diari": null
+ "publicades": [
+  {
+   "id": "MOS-A-TG-001",
+   "ambit": "A",
+   "num": 1,
+   "topic": "A",
+   "data": "2026-12-07",
+   "enquesta": 21,
+   "resposta": 22
+  },
+  {
+   "id": "MOS-A-TG-002",
+   "ambit": "A",
+   "num": 2,
+   "topic": "A",
+   "data": "2026-12-08",
+   "enquesta": 23,
+   "resposta": 24
+  },
+  {
+   "id": "MOS-A-TG-003",
+   "ambit": "A",
+   "num": 3,
+   "topic": "A",
+   "data": "2026-12-09",
+   "enquesta": 25,
+   "resposta": 26
+  },
+  {
+   "id": "MOS-A-TG-004",
+   "ambit": "A",
+   "num": 4,
+   "topic": "A",
+   "data": "2026-12-10",
+   "enquesta": 27,
+   "resposta": 28
+  },
+  {
+   "id": "MOS-A-TG-005",
+   "ambit": "A",
+   "num": 5,
+   "topic": "A",
+   "data": "2026-12-11",
+   "enquesta": 29,
+   "resposta": 30
+  },
+  {
+   "id": "MOS-A-TG-006",
+   "ambit": "A",
+   "num": 6,
+   "topic": "A",
+   "data": "2026-12-12",
+   "enquesta": 31,
+   "resposta": 32
+  },
+  {
+   "id": "MOS-A-TG-007",
+   "ambit": "A",
+   "num": 7,
+   "topic": "A",
+   "data": "2026-12-13",
+   "enquesta": 33,
+   "resposta": 34
+  },
+  {
+   "id": "MOS-A-TG-008",
+   "ambit": "A",
+   "num": 8,
+   "topic": "A",
+   "data": "2026-12-14",
+   "enquesta": 35,
+   "resposta": 36
+  },
+  {
+   "id": "MOS-A-TG-009",
+   "ambit": "A",
+   "num": 9,
+   "topic": "A",
+   "data": "2026-12-15",
+   "enquesta": 37,
+   "resposta": 38
+  },
+  {
+   "id": "MOS-B-TG-001",
+   "ambit": "B",
+   "num": 1,
+   "topic": "B",
+   "data": "2026-12-07",
+   "enquesta": 39,
+   "resposta": 40
+  },
+  {
+   "id": "MOS-B-TG-002",
+   "ambit": "B",
+   "num": 2,
+   "topic": "B",
+   "data": "2026-12-08",
+   "enquesta": 41,
+   "resposta": 42
+  },
+  {
+   "id": "MOS-B-TG-003",
+   "ambit": "B",
+   "num": 3,
+   "topic": "B",
+   "data": "2026-12-09",
+   "enquesta": 43,
+   "resposta": 44
+  },
+  {
+   "id": "MOS-B-TG-004",
+   "ambit": "B",
+   "num": 4,
+   "topic": "B",
+   "data": "2026-12-10",
+   "enquesta": 45,
+   "resposta": 46
+  },
+  {
+   "id": "MOS-B-TG-005",
+   "ambit": "B",
+   "num": 5,
+   "topic": "B",
+   "data": "2026-12-11",
+   "enquesta": 47,
+   "resposta": 48
+  },
+  {
+   "id": "MOS-B-TG-006",
+   "ambit": "B",
+   "num": 6,
+   "topic": "B",
+   "data": "2026-12-12",
+   "enquesta": 49,
+   "resposta": 50
+  },
+  {
+   "id": "MOS-B-TG-007",
+   "ambit": "B",
+   "num": 7,
+   "topic": "B",
+   "data": "2026-12-13",
+   "enquesta": 51,
+   "resposta": 52
+  },
+  {
+   "id": "MOS-B-TG-008",
+   "ambit": "B",
+   "num": 8,
+   "topic": "B",
+   "data": "2026-12-14",
+   "enquesta": 53,
+   "resposta": 54
+  },
+  {
+   "id": "MOS-B-TG-009",
+   "ambit": "B",
+   "num": 9,
+   "topic": "B",
+   "data": "2026-12-15",
+   "enquesta": 55,
+   "resposta": 57
+  },
+  {
+   "id": "MOS-C-TG-001",
+   "ambit": "C",
+   "num": 1,
+   "topic": "C",
+   "data": "2026-12-07",
+   "enquesta": 58,
+   "resposta": 59
+  },
+  {
+   "id": "MOS-C-TG-002",
+   "ambit": "C",
+   "num": 2,
+   "topic": "C",
+   "data": "2026-12-08",
+   "enquesta": 60,
+   "resposta": 61
+  },
+  {
+   "id": "MOS-C-TG-003",
+   "ambit": "C",
+   "num": 3,
+   "topic": "C",
+   "data": "2026-12-09",
+   "enquesta": 62,
+   "resposta": 63
+  },
+  {
+   "id": "MOS-C-TG-004",
+   "ambit": "C",
+   "num": 4,
+   "topic": "C",
+   "data": "2026-12-10",
+   "enquesta": 64,
+   "resposta": 65
+  },
+  {
+   "id": "MOS-C-TG-005",
+   "ambit": "C",
+   "num": 5,
+   "topic": "C",
+   "data": "2026-12-11",
+   "enquesta": 66,
+   "resposta": 67
+  },
+  {
+   "id": "MOS-C-TG-006",
+   "ambit": "C",
+   "num": 6,
+   "topic": "C",
+   "data": "2026-12-12",
+   "enquesta": 68,
+   "resposta": 69
+  },
+  {
+   "id": "MOS-C-TG-007",
+   "ambit": "C",
+   "num": 7,
+   "topic": "C",
+   "data": "2026-12-13",
+   "enquesta": 70,
+   "resposta": 71
+  },
+  {
+   "id": "MOS-C-TG-008",
+   "ambit": "C",
+   "num": 8,
+   "topic": "C",
+   "data": "2026-12-14",
+   "enquesta": 72,
+   "resposta": 73
+  },
+  {
+   "id": "MOS-C-TG-009",
+   "ambit": "C",
+   "num": 9,
+   "topic": "C",
+   "data": "2026-12-15",
+   "enquesta": 74,
+   "resposta": 75
+  },
+  {
+   "id": "MOS-D-TG-001",
+   "ambit": "D",
+   "num": 1,
+   "topic": "D",
+   "data": "2026-12-07",
+   "enquesta": 76,
+   "resposta": 77
+  },
+  {
+   "id": "MOS-D-TG-002",
+   "ambit": "D",
+   "num": 2,
+   "topic": "D",
+   "data": "2026-12-09",
+   "enquesta": 78,
+   "resposta": 79
+  },
+  {
+   "id": "MOS-D-TG-003",
+   "ambit": "D",
+   "num": 3,
+   "topic": "D",
+   "data": "2026-12-11",
+   "enquesta": 80,
+   "resposta": 81
+  },
+  {
+   "id": "MOS-D-TG-004",
+   "ambit": "D",
+   "num": 4,
+   "topic": "D",
+   "data": "2026-12-14",
+   "enquesta": 82,
+   "resposta": 83
+  },
+  {
+   "id": "MOS-A-TG-010",
+   "ambit": "A",
+   "num": 10,
+   "topic": "dia",
+   "data": "2026-12-16",
+   "enquesta": 84,
+   "resposta": 85
+  },
+  {
+   "id": "MOS-B-TG-010",
+   "ambit": "B",
+   "num": 10,
+   "topic": "dia",
+   "data": "2026-12-16",
+   "enquesta": 86,
+   "resposta": 87
+  },
+  {
+   "id": "MOS-C-TG-010",
+   "ambit": "C",
+   "num": 10,
+   "topic": "dia",
+   "data": "2026-12-16",
+   "enquesta": 88,
+   "resposta": 89
+  },
+  {
+   "id": "MOS-D-TG-005",
+   "ambit": "D",
+   "num": 5,
+   "topic": "dia",
+   "data": "2026-12-16",
+   "enquesta": 90,
+   "resposta": 91
+  }
+ ],
+ "usades": [
+  "MOS-A-TG-001",
+  "MOS-A-TG-002",
+  "MOS-A-TG-003",
+  "MOS-A-TG-004",
+  "MOS-A-TG-005",
+  "MOS-A-TG-006",
+  "MOS-A-TG-007",
+  "MOS-A-TG-008",
+  "MOS-A-TG-009",
+  "MOS-B-TG-001",
+  "MOS-B-TG-002",
+  "MOS-B-TG-003",
+  "MOS-B-TG-004",
+  "MOS-B-TG-005",
+  "MOS-B-TG-006",
+  "MOS-B-TG-007",
+  "MOS-B-TG-008",
+  "MOS-B-TG-009",
+  "MOS-C-TG-001",
+  "MOS-C-TG-002",
+  "MOS-C-TG-003",
+  "MOS-C-TG-004",
+  "MOS-C-TG-005",
+  "MOS-C-TG-006",
+  "MOS-C-TG-007",
+  "MOS-C-TG-008",
+  "MOS-C-TG-009",
+  "MOS-D-TG-001",
+  "MOS-D-TG-002",
+  "MOS-D-TG-003",
+  "MOS-D-TG-004",
+  "MOS-A-TG-010",
+  "MOS-B-TG-010",
+  "MOS-C-TG-010",
+  "MOS-D-TG-005"
+ ],
+ "comptador": {
+  "A": 10,
+  "B": 10,
+  "C": 10,
+  "D": 5
+ },
+ "darrer_diari": "2026-12-16"
 }
