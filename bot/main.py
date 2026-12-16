@@ -1,7 +1,8 @@
 """Bot del grup de Telegram @oposclau_mossos (OPOSCLAU 10 · Mossos · Telegram).
 
 Accions (python -m bot <accio>):
-  configurar  Crea els topics, publica i fixa les normes i la informació oficial.
+  configurar  Crea els topics, fixa la informació oficial i, al Xat lliure, les normes.
+  reorganitzar  Elimina el topic de normes i fixa les normes al Xat lliure.
   arrencada   Carrega l'estat inicial com si el grup portés 3 setmanes funcionant.
   diari       Cada dia a les 7:30 (Europe/Madrid): passa les preguntes d'ahir al seu àmbit,
               els dilluns neteja els àmbits i publica les preguntes d'avui.
@@ -42,10 +43,11 @@ TOPICS = [
     ("B", "Àmbit B · Institucional", "🏛", True),
     ("C", "Àmbit C · Seguretat i policia", "🚓", True),
     ("D", "Àmbit D · Actualitat", "📰", True),
-    ("normes", "Normes i benvinguda", "📌", True),
-    ("xat", "Xat lliure", "💬", False),
     ("info", "Informació oficial", "📌", True),
+    ("xat", "Xat lliure", "💬", False),
 ]
+# Missatge fixat a cada topic: les normes i la benvinguda van fixades al Xat lliure.
+FIXATS = {"info": "info", "xat": "normes"}
 COLORS = [0x6FB9F0, 0xFFD67E, 0xCB86DB, 0x8EEE98, 0xFF93B2, 0xFB6F5F]
 
 
@@ -266,11 +268,8 @@ def configurar():
         t = tg("createForumTopic", **params)
         estat["topics"][clau] = t["message_thread_id"]
         desar_estat(estat)
-        if clau in ("normes", "info"):
-            text = (TEXTOS / f"{clau}.html").read_text(encoding="utf-8")
-            m = tg("sendMessage", chat_id=xat["id"], message_thread_id=t["message_thread_id"],
-                   text=text, parse_mode="HTML", link_preview_options={"is_disabled": True})
-            tg("pinChatMessage", chat_id=xat["id"], message_id=m["message_id"], disable_notification=True)
+        if clau in FIXATS:
+            fixar_text(tg, xat["id"], t["message_thread_id"], FIXATS[clau])
         if tancat:
             tg("closeForumTopic", chat_id=xat["id"], message_thread_id=t["message_thread_id"])
     try:
@@ -279,6 +278,25 @@ def configurar():
         print(f"Avís: {err}")
     desar_estat(estat)
     print("Configuració feta:", json.dumps(estat["topics"]))
+
+
+def fixar_text(tg, xat_id, thread, nom):
+    text = (TEXTOS / f"{nom}.html").read_text(encoding="utf-8")
+    m = tg("sendMessage", chat_id=xat_id, message_thread_id=thread,
+           text=text, parse_mode="HTML", link_preview_options={"is_disabled": True})
+    tg("pinChatMessage", chat_id=xat_id, message_id=m["message_id"], disable_notification=True)
+
+
+def reorganitzar():
+    """Elimina el topic antic "Normes i benvinguda" i fixa les normes al Xat lliure."""
+    tg, estat = bot(), llegir_estat()
+    if "normes" not in estat["topics"]:
+        print("No hi ha topic de normes: res a fer.")
+        return
+    fixar_text(tg, estat["xat_id"], estat["topics"]["xat"], "normes")
+    tg("deleteForumTopic", chat_id=estat["xat_id"], message_thread_id=estat["topics"].pop("normes"))
+    desar_estat(estat)
+    print("Normes fixades al Xat lliure i topic de normes eliminat.")
 
 
 def arrencada():
@@ -347,7 +365,7 @@ def comprovar():
 
 
 if __name__ == "__main__":
-    accions = {"configurar": configurar, "arrencada": arrencada, "diari": diari,
+    accions = {"configurar": configurar, "reorganitzar": reorganitzar, "arrencada": arrencada, "diari": diari,
                "neteja": lambda: (lambda e: (neteja(e), desar_estat(e)))(llegir_estat()), "comprovar": comprovar}
     accio = sys.argv[1] if len(sys.argv) > 1 else "diari"
     if accio not in accions:
