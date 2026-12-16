@@ -313,6 +313,9 @@ def diari():
     if ara.time() < HORA_MINIMA and os.environ.get("FORCAR") != "1":
         print(f"Encara no són les 7:30 a Madrid ({ara:%H:%M}).")
         return
+    if not estat.get("xat_id") or not estat.get("darrer_diari"):
+        print("El grup encara no està configurat i arrencat: no es publica res.")
+        return
     tg, banc = bot(), llegir_banc()
     for reg in [r for r in estat["publicades"] if r["topic"] == "dia" and r["data"] < ara.date().isoformat()]:
         traslladar(tg, estat, reg)
