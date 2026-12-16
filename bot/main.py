@@ -32,6 +32,10 @@ TZ = ZoneInfo("Europe/Madrid")
 XAT = os.environ.get("TELEGRAM_CHAT", "@oposclau_mossos")
 
 AMBITS = ["A", "B", "C", "D"]
+# Icona de cada àmbit: es fa servir al títol de les preguntes i a la icona del topic.
+ICONES = {"A": "📚", "B": "🏛", "C": "🚓", "D": "📰"}
+# Si Telegram no ofereix una icona de topic, es prova la següent d'aquesta llista.
+ALTERNATIVES = {"🚓": ["🚓", "🚨", "👮", "👮‍♂️", "🛡", "⚖️"]}
 MINIM = {"A": 7, "B": 7, "C": 7, "D": 3}  # el dilluns cada àmbit es queda amb aquestes
 DIES_D = {0, 2, 4}  # dilluns, dimecres i divendres
 HORA_MINIMA = dt.time(7, 25)
@@ -146,7 +150,7 @@ def publicar(tg, estat, p, topic, data):
         "sendPoll",
         chat_id=estat["xat_id"],
         message_thread_id=estat["topics"][topic],
-        question=f"📝 Àmbit {amb} · {amb}.{num}\n{p['enunciat']}",
+        question=f"{ICONES[amb]} Àmbit {amb} · {amb}.{num}\n{p['enunciat']}",
         options=[{"text": f"{l}) {o}"} for l, o in zip("ABCD", p["opcions"])],
         type="quiz",
         correct_option_id="ABCD".index(p["correcta"]),
@@ -260,6 +264,7 @@ def configurar():
         if clau in estat["topics"]:
             continue
         params = {"chat_id": xat["id"], "name": nom}
+        emoji = next((e for e in ALTERNATIVES.get(emoji, [emoji]) if e in icones), emoji)
         if emoji in icones:
             params["icon_custom_emoji_id"] = icones[emoji]
         else:
@@ -285,6 +290,35 @@ def fixar_text(tg, xat_id, thread, nom):
     m = tg("sendMessage", chat_id=xat_id, message_thread_id=thread,
            text=text, parse_mode="HTML", link_preview_options={"is_disabled": True})
     tg("pinChatMessage", chat_id=xat_id, message_id=m["message_id"], disable_notification=True)
+
+
+def icones():
+    """Posa a cada topic la icona que toca i treu l'emoji del nom (p. ex. a l'Àmbit C)."""
+    tg, estat = bot(), llegir_estat()
+    disponibles = {s.get("emoji"): s["custom_emoji_id"] for s in tg("getForumTopicIconStickers")}
+    print("Icones disponibles:", " ".join(e for e in disponibles if e))
+    for clau, nom, emoji, _ in TOPICS:
+        if clau not in estat["topics"]:
+            continue
+        triat = next((e for e in ALTERNATIVES.get(emoji, [emoji]) if e in disponibles), None)
+        if not triat:
+            print(f"{nom}: no hi ha cap icona disponible, es deixa igual.")
+            continue
+        tg("editForumTopic", chat_id=estat["xat_id"], message_thread_id=estat["topics"][clau],
+           name=nom, icon_custom_emoji_id=disponibles[triat])
+        print(f"{nom}: icona {triat}")
+
+
+def republicar():
+    """Esborra les preguntes publicades (només si són de les últimes 48 h) i torna a fer l'arrencada."""
+    tg, estat = bot(), llegir_estat()
+    ids = [m for r in estat["publicades"] for m in (r["enquesta"], r["resposta"])]
+    for i in range(0, len(ids), 100):
+        tg("deleteMessages", chat_id=estat["xat_id"], message_ids=ids[i:i + 100])
+    estat.update(publicades=[], usades=[], comptador={}, darrer_diari=None)
+    desar_estat(estat)
+    print(f"Esborrats {len(ids)} missatges.")
+    arrencada()
 
 
 def reorganitzar():
@@ -365,7 +399,7 @@ def comprovar():
 
 
 if __name__ == "__main__":
-    accions = {"configurar": configurar, "reorganitzar": reorganitzar, "arrencada": arrencada, "diari": diari,
+    accions = {"configurar": configurar, "reorganitzar": reorganitzar, "icones": icones, "republicar": republicar, "arrencada": arrencada, "diari": diari,
                "neteja": lambda: (lambda e: (neteja(e), desar_estat(e)))(llegir_estat()), "comprovar": comprovar}
     accio = sys.argv[1] if len(sys.argv) > 1 else "diari"
     if accio not in accions:
