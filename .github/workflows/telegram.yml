@@ -1,0 +1,52 @@
+name: Telegram oposclau_mossos
+
+on:
+  # cron-job.org la llança cada dia a les 7:30 (Europe/Madrid) amb una crida a l'API de GitHub.
+  workflow_dispatch:
+    inputs:
+      accio:
+        description: Acció
+        type: choice
+        options: [diari, configurar, arrencada, neteja, comprovar]
+        default: diari
+  # Reserva si cron-job.org falla: 7:40 o 8:40 a Madrid segons l'horari d'hivern o d'estiu.
+  # El bot no repeteix mai la publicació d'un mateix dia.
+  schedule:
+    - cron: "40 5 * * *"
+    - cron: "40 6 * * *"
+
+concurrency:
+  group: telegram
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Executa el bot
+        run: python -m bot "${{ inputs.accio || 'diari' }}"
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT || '@oposclau_mossos' }}
+          TG_ADMIN_API_ID: ${{ secrets.TG_ADMIN_API_ID }}
+          TG_ADMIN_API_HASH: ${{ secrets.TG_ADMIN_API_HASH }}
+          TG_ADMIN_SESSION: ${{ secrets.TG_ADMIN_SESSION }}
+          GH_TOKEN: ${{ github.token }}
+      - name: Desa l'estat
+        if: always()
+        run: |
+          git config user.name "oposclau-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add estat/
+          git diff --cached --quiet || (git commit -m "Estat del bot: ${{ inputs.accio || 'diari' }} $(TZ=Europe/Madrid date +%F)" && git push)

@@ -1,0 +1,352 @@
+"""Bot del grup de Telegram @oposclau_mossos (OPOSCLAU 10 · Mossos · Telegram).
+
+Accions (python -m bot <accio>):
+  configurar  Crea els topics, publica i fixa les normes i la informació oficial.
+  arrencada   Carrega l'estat inicial com si el grup portés 3 setmanes funcionant.
+  diari       Cada dia a les 7:30 (Europe/Madrid): passa les preguntes d'ahir al seu àmbit,
+              els dilluns neteja els àmbits i publica les preguntes d'avui.
+  neteja      Deixa cada àmbit amb les preguntes més recents (compte d'administració).
+  comprovar   Valida el banc de preguntes i mostra l'estat.
+
+Secrets (GitHub Actions): TELEGRAM_BOT_TOKEN; per a la neteja dels dilluns,
+TG_ADMIN_API_ID, TG_ADMIN_API_HASH i TG_ADMIN_SESSION (compte d'administració d'Oposclau).
+Mai s'escriuen al codi, al repositori ni als registres.
+"""
+import datetime as dt
+import html
+import json
+import os
+import sys
+import time
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import requests
+
+ARREL = Path(__file__).resolve().parent.parent
+BANC = ARREL / "preguntes" / "banc.json"
+ESTAT = ARREL / "estat" / "estat.json"
+TEXTOS = ARREL / "textos"
+TZ = ZoneInfo("Europe/Madrid")
+XAT = os.environ.get("TELEGRAM_CHAT", "@oposclau_mossos")
+
+AMBITS = ["A", "B", "C", "D"]
+MINIM = {"A": 7, "B": 7, "C": 7, "D": 3}  # el dilluns cada àmbit es queda amb aquestes
+DIES_D = {0, 2, 4}  # dilluns, dimecres i divendres
+HORA_MINIMA = dt.time(7, 25)
+
+TOPICS = [
+    # clau, nom, emoji de la icona, tancat (només admins hi escriuen)
+    ("dia", "Pregunta del dia", "📝", True),
+    ("A", "Àmbit A · Coneixements de l'entorn", "📚", True),
+    ("B", "Àmbit B · Institucional", "🏛", True),
+    ("C", "Àmbit C · Seguretat i policia", "🚓", True),
+    ("D", "Àmbit D · Actualitat", "📰", True),
+    ("normes", "Normes i benvinguda", "📌", True),
+    ("xat", "Xat lliure", "💬", False),
+    ("info", "Informació oficial", "📌", True),
+]
+COLORS = [0x6FB9F0, 0xFFD67E, 0xCB86DB, 0x8EEE98, 0xFF93B2, 0xFB6F5F]
+
+
+# ---------------------------------------------------------------- Telegram Bot API
+class Telegram:
+    def __init__(self, token):
+        self.url = f"https://api.telegram.org/bot{token}/"
+        self.darrer = 0.0
+
+    def __call__(self, metode, **params):
+        # Telegram limita a ~20 missatges per minut en un grup: espaiem les crides.
+        espera = 3.2 - (time.time() - self.darrer)
+        if espera > 0 and metode.startswith(("send", "copy")):
+            time.sleep(espera)
+        for intent in range(6):
+            r = requests.post(self.url + metode, json=params, timeout=60)
+            dades = r.json()
+            if dades.get("ok"):
+                if metode.startswith(("send", "copy")):
+                    self.darrer = time.time()
+                return dades["result"]
+            if r.status_code == 429:
+                time.sleep(dades.get("parameters", {}).get("retry_after", 5) + 1)
+                continue
+            raise RuntimeError(f"{metode}: {dades.get('description')}")
+        raise RuntimeError(f"{metode}: massa reintents")
+
+
+def bot():
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    if not token:
+        sys.exit("Falta el secret TELEGRAM_BOT_TOKEN")
+    return Telegram(token)
+
+
+# ---------------------------------------------------------------- estat i banc
+def llegir_estat():
+    if ESTAT.exists():
+        return json.loads(ESTAT.read_text(encoding="utf-8"))
+    return {"xat_id": None, "topics": {}, "publicades": [], "usades": [], "comptador": {}, "darrer_diari": None}
+
+
+def desar_estat(e):
+    ESTAT.parent.mkdir(exist_ok=True)
+    ESTAT.write_text(json.dumps(e, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def llegir_banc():
+    return json.loads(BANC.read_text(encoding="utf-8"))
+
+
+def validar(banc):
+    errors = []
+    for p in banc:
+        cap = f"📝 Àmbit {p['ambit']} · {p['ambit']}.999\n"
+        if len(cap + p["enunciat"]) > 300:
+            errors.append(f"{p['id']}: enunciat massa llarg (màx. 300 amb la capçalera)")
+        if len(p["opcions"]) != 4:
+            errors.append(f"{p['id']}: calen 4 opcions")
+        for o in p["opcions"]:
+            if len("A) " + o) > 100:
+                errors.append(f"{p['id']}: opció massa llarga (màx. 97): {o[:40]}…")
+        if p["correcta"] not in "ABCD":
+            errors.append(f"{p['id']}: correcta ha de ser A, B, C o D")
+        if p["ambit"] not in AMBITS:
+            errors.append(f"{p['id']}: àmbit desconegut")
+    return errors
+
+
+def disponibles(banc, estat, ambit):
+    usades = set(estat["usades"])
+    return [p for p in banc if p["ambit"] == ambit and p.get("estat") == "aprovada" and p["id"] not in usades]
+
+
+def avui():
+    return dt.datetime.now(TZ).date()
+
+
+# ---------------------------------------------------------------- publicació
+def text_resposta(p):
+    lletra = p["correcta"]
+    opcio = p["opcions"]["ABCD".index(lletra)]
+    cos = (
+        f"✅ Correcta: {lletra}) {html.escape(opcio)}\n\n"
+        f"💡 {html.escape(p['explicacio'])}\n\n"
+        f"📖 Font: {html.escape(p['font'])}"
+    )
+    return f"🔒 <b>Resposta</b> (toca per veure-la)\n<tg-spoiler>{cos}</tg-spoiler>"
+
+
+def publicar(tg, estat, p, topic, data):
+    amb = p["ambit"]
+    num = estat["comptador"].get(amb, 0) + 1
+    estat["comptador"][amb] = num
+    enquesta = tg(
+        "sendPoll",
+        chat_id=estat["xat_id"],
+        message_thread_id=estat["topics"][topic],
+        question=f"📝 Àmbit {amb} · {amb}.{num}\n{p['enunciat']}",
+        options=[{"text": f"{l}) {o}"} for l, o in zip("ABCD", p["opcions"])],
+        type="quiz",
+        correct_option_id="ABCD".index(p["correcta"]),
+        is_anonymous=True,
+    )
+    resposta = tg(
+        "sendMessage",
+        chat_id=estat["xat_id"],
+        message_thread_id=estat["topics"][topic],
+        text=text_resposta(p),
+        parse_mode="HTML",
+        reply_parameters={"message_id": enquesta["message_id"]},
+    )
+    estat["usades"].append(p["id"])
+    estat["publicades"].append(
+        {"id": p["id"], "ambit": amb, "num": num, "topic": topic, "data": data.isoformat(),
+         "enquesta": enquesta["message_id"], "resposta": resposta["message_id"]}
+    )
+
+
+def traslladar(tg, estat, reg):
+    """Copia una pregunta de «Pregunta del dia» al seu àmbit i esborra l'original (té menys de 48 h)."""
+    xat, desti = estat["xat_id"], estat["topics"][reg["ambit"]]
+    nova = tg("copyMessage", chat_id=xat, from_chat_id=xat, message_id=reg["enquesta"], message_thread_id=desti)
+    nova_resp = tg("copyMessage", chat_id=xat, from_chat_id=xat, message_id=reg["resposta"],
+                   message_thread_id=desti, reply_parameters={"message_id": nova["message_id"]})
+    for m in (reg["resposta"], reg["enquesta"]):
+        try:
+            tg("deleteMessage", chat_id=xat, message_id=m)
+        except RuntimeError as err:
+            print(f"Avís: no s'ha pogut esborrar {m}: {err}")
+    reg.update(topic=reg["ambit"], enquesta=nova["message_id"], resposta=nova_resp["message_id"])
+
+
+def preguntes_del_dia(banc, estat, data):
+    ambits = ["A", "B", "C"] + (["D"] if data.weekday() in DIES_D else [])
+    tria, falten = [], []
+    for a in ambits:
+        lliures = disponibles(banc, estat, a)
+        if lliures:
+            tria.append(lliures[0])
+        else:
+            falten.append(a)
+    if falten:
+        avisar(f"El {data.isoformat()} no s'han pogut publicar preguntes dels àmbits {', '.join(falten)}: "
+               "no en queden d'aprovades al banc (àrea 14).")
+    return tria
+
+
+# ---------------------------------------------------------------- avisos (issues de GitHub)
+def avisar(missatge):
+    print(f"AVÍS: {missatge}")
+    repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GH_TOKEN")
+    if not (repo and token):
+        return
+    requests.post(
+        f"https://api.github.com/repos/{repo}/issues",
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+        json={"title": f"Telegram: {missatge[:80]}", "body": missatge, "labels": ["avis-telegram"]},
+        timeout=30,
+    )
+
+
+def comprovar_existencies(banc, estat):
+    # Avisa si queden menys de 2 setmanes de preguntes en algun àmbit.
+    minims = {"A": 14, "B": 14, "C": 14, "D": 6}
+    falten = [f"{a}: {len(disponibles(banc, estat, a))}" for a in AMBITS if len(disponibles(banc, estat, a)) < minims[a]]
+    if falten:
+        avisar("Queden poques preguntes aprovades sense publicar (" + ", ".join(falten) +
+               "). Cal afegir-ne al banc (àrea 14).")
+
+
+# ---------------------------------------------------------------- neteja amb el compte d'administració
+def neteja(estat):
+    """Deixa cada àmbit amb les MINIM preguntes més recents. Els missatges tenen més de 48 h,
+    i un bot no els pot esborrar: ho fa el compte d'administració d'Oposclau (Telethon)."""
+    sobrants = []
+    for a in AMBITS:
+        regs = sorted([r for r in estat["publicades"] if r["topic"] == a], key=lambda r: (r["data"], r["num"]))
+        sobrants += regs[: max(0, len(regs) - MINIM[a])]
+    if not sobrants:
+        print("Neteja: res a esborrar.")
+        return
+    api_id, api_hash, sessio = (os.environ.get(k) for k in ("TG_ADMIN_API_ID", "TG_ADMIN_API_HASH", "TG_ADMIN_SESSION"))
+    if not (api_id and api_hash and sessio):
+        avisar(f"Neteja del dilluns pendent: falten els secrets del compte d'administració ({len(sobrants)} preguntes per esborrar).")
+        return
+    from telethon.sync import TelegramClient
+    from telethon.sessions import StringSession
+
+    ids = [m for r in sobrants for m in (r["enquesta"], r["resposta"])]
+    with TelegramClient(StringSession(sessio), int(api_id), api_hash) as client:
+        client.delete_messages(XAT if XAT.startswith("@") else estat["xat_id"], ids)
+    esborrats = {r["id"] for r in sobrants}
+    estat["publicades"] = [r for r in estat["publicades"] if not (r["id"] in esborrats and r["topic"] != "dia")]
+    print(f"Neteja: esborrades {len(sobrants)} preguntes.")
+
+
+# ---------------------------------------------------------------- accions
+def configurar():
+    tg, estat = bot(), llegir_estat()
+    xat = tg("getChat", chat_id=XAT)
+    if not xat.get("is_forum"):
+        sys.exit("El grup no té els temes (topics) activats.")
+    estat["xat_id"] = xat["id"]
+    try:
+        icones = {s.get("emoji"): s["custom_emoji_id"] for s in tg("getForumTopicIconStickers")}
+    except RuntimeError:
+        icones = {}
+    for i, (clau, nom, emoji, tancat) in enumerate(TOPICS):
+        if clau in estat["topics"]:
+            continue
+        params = {"chat_id": xat["id"], "name": nom}
+        if emoji in icones:
+            params["icon_custom_emoji_id"] = icones[emoji]
+        else:
+            params["name"] = f"{emoji} {nom}"
+            params["icon_color"] = COLORS[i % len(COLORS)]
+        t = tg("createForumTopic", **params)
+        estat["topics"][clau] = t["message_thread_id"]
+        desar_estat(estat)
+        if clau in ("normes", "info"):
+            text = (TEXTOS / f"{clau}.html").read_text(encoding="utf-8")
+            m = tg("sendMessage", chat_id=xat["id"], message_thread_id=t["message_thread_id"],
+                   text=text, parse_mode="HTML", link_preview_options={"is_disabled": True})
+            tg("pinChatMessage", chat_id=xat["id"], message_id=m["message_id"], disable_notification=True)
+        if tancat:
+            tg("closeForumTopic", chat_id=xat["id"], message_thread_id=t["message_thread_id"])
+    try:
+        tg("hideGeneralForumTopic", chat_id=xat["id"])
+    except RuntimeError as err:
+        print(f"Avís: {err}")
+    desar_estat(estat)
+    print("Configuració feta:", json.dumps(estat["topics"]))
+
+
+def arrencada():
+    """Estat de dimecres com si el grup portés 3 setmanes funcionant:
+    A, B i C amb 9 preguntes (setmana passada + dilluns i dimarts), D amb 4, i les 4 d'avui."""
+    tg, estat, banc = bot(), llegir_estat(), llegir_banc()
+    if estat["publicades"]:
+        sys.exit("L'arrencada ja s'ha fet.")
+    data_avui = avui()
+    dilluns = data_avui - dt.timedelta(days=data_avui.weekday())
+    inici = dilluns - dt.timedelta(days=7)
+    dies = [inici + dt.timedelta(days=i) for i in range((data_avui - inici).days)]
+    for a in AMBITS:
+        dies_a = [d for d in dies if a != "D" or d.weekday() in DIES_D]
+        for d in dies_a:
+            publicar(tg, estat, disponibles(banc, estat, a)[0], a, d)
+            desar_estat(estat)
+    for p in preguntes_del_dia(banc, estat, data_avui):
+        publicar(tg, estat, p, "dia", data_avui)
+        desar_estat(estat)
+    estat["darrer_diari"] = data_avui.isoformat()
+    desar_estat(estat)
+    print("Arrencada feta.")
+
+
+def diari():
+    ara = dt.datetime.now(TZ)
+    estat = llegir_estat()
+    if estat.get("darrer_diari") == ara.date().isoformat():
+        print("Avui ja s'ha fet la publicació.")
+        return
+    if ara.time() < HORA_MINIMA and os.environ.get("FORCAR") != "1":
+        print(f"Encara no són les 7:30 a Madrid ({ara:%H:%M}).")
+        return
+    tg, banc = bot(), llegir_banc()
+    for reg in [r for r in estat["publicades"] if r["topic"] == "dia" and r["data"] < ara.date().isoformat()]:
+        traslladar(tg, estat, reg)
+        desar_estat(estat)
+    if ara.weekday() == 0:
+        neteja(estat)
+        desar_estat(estat)
+    for p in preguntes_del_dia(banc, estat, ara.date()):
+        publicar(tg, estat, p, "dia", ara.date())
+        desar_estat(estat)
+    estat["darrer_diari"] = ara.date().isoformat()
+    desar_estat(estat)
+    if ara.weekday() == 3:  # els dijous, avís d'existències
+        comprovar_existencies(banc, estat)
+    print("Publicació diària feta.")
+
+
+def comprovar():
+    banc, estat = llegir_banc(), llegir_estat()
+    errors = validar(banc)
+    for e in errors:
+        print("ERROR", e)
+    for a in AMBITS:
+        al_grup = len([r for r in estat["publicades"] if r["topic"] == a])
+        print(f"Àmbit {a}: {al_grup} al grup, {len(disponibles(banc, estat, a))} pendents al banc")
+    print("Pregunta del dia:", len([r for r in estat["publicades"] if r["topic"] == "dia"]))
+    if errors:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    accions = {"configurar": configurar, "arrencada": arrencada, "diari": diari,
+               "neteja": lambda: (lambda e: (neteja(e), desar_estat(e)))(llegir_estat()), "comprovar": comprovar}
+    accio = sys.argv[1] if len(sys.argv) > 1 else "diari"
+    if accio not in accions:
+        sys.exit(f"Acció desconeguda: {accio}")
+    accions[accio]()
