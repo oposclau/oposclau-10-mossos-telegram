@@ -524,9 +524,33 @@ def verificar_info():
             print(mid, estat_m)
 
 
+def permisos():
+    """Deixa escriure els membres només al Xat lliure: tanca la resta de temes i el General."""
+    tg, estat = bot(), llegir_estat()
+    xat = estat["xat_id"]
+
+    def prova(nom, metode, **p):
+        try:
+            tg(metode, chat_id=xat, **p)
+            print(f"{nom}: fet ({metode})")
+        except RuntimeError as err:
+            m = str(err)
+            print(f"{nom}: {'ja estava així' if 'NOT_MODIFIED' in m.upper() else m}")
+
+    for clau, nom, _, tancat in TOPICS:
+        tid = estat["topics"][clau]
+        prova(nom, "closeForumTopic" if tancat else "reopenForumTopic", message_thread_id=tid)
+    prova("General", "closeGeneralForumTopic")
+    xatinfo = tg("getChat", chat_id=xat)
+    print("Permisos dels membres:", json.dumps(xatinfo.get("permissions", {})))
+    jo = tg("getMe")
+    m = tg("getChatMember", chat_id=xat, user_id=jo["id"])
+    print("Bot:", m.get("status"), "· gestionar temes:", m.get("can_manage_topics"), "· fixar:", m.get("can_pin_messages"))
+
+
 if __name__ == "__main__":
     accions = {"configurar": configurar, "reorganitzar": reorganitzar, "informacio": informacio, "icones": icones, "republicar": republicar, "arrencada": arrencada, "diari": diari,
-               "neteja": lambda: (lambda e: (neteja(e), desar_estat(e)))(llegir_estat()), "comprovar": comprovar, "verificar_info": verificar_info}
+               "neteja": lambda: (lambda e: (neteja(e), desar_estat(e)))(llegir_estat()), "comprovar": comprovar, "verificar_info": verificar_info, "permisos": permisos}
     accio = sys.argv[1] if len(sys.argv) > 1 else "diari"
     if accio not in accions:
         sys.exit(f"Acció desconeguda: {accio}")
