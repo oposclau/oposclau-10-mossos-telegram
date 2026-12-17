@@ -703,6 +703,27 @@ def verificar_info():
             print(mid, estat_m)
 
 
+def esborrar_info_antic():
+    """Esborra el text provisional que «configurar» va publicar i fixar al tema «Informació oficial»
+    (textos/info.html), substituït per l'índex i les fitxes. Abans d'esborrar comprova que el missatge
+    és aquest text exacte: el torna a editar amb el mateix text i només continua si Telegram respon
+    «message is not modified». Un bot només pot esborrar missatges de menys de 48 h."""
+    tg, estat = bot(), llegir_estat()
+    xat, tema = estat["xat_id"], estat["topics"]["info"]
+    text = (TEXTOS / "info.html").read_text(encoding="utf-8")
+    for mid in (tema + 1,):
+        try:
+            tg("editMessageText", chat_id=xat, message_id=mid, text=text, parse_mode="HTML",
+               link_preview_options={"is_disabled": True})
+            sys.exit(f"{mid}: Telegram l'ha editat, no era el text antic. No s'esborra res; cal revisar-lo a mà.")
+        except RuntimeError as err:
+            if "not modified" not in str(err):
+                print(f"{mid}: no és el text antic o ja no hi és ({err}). No s'esborra.")
+                continue
+        tg("deleteMessage", chat_id=xat, message_id=mid)
+        print(f"{mid}: text antic de la Informació oficial esborrat.")
+
+
 def permisos():
     """Deixa escriure els membres només al Xat lliure: tanca la resta de temes i el General."""
     tg, estat = bot(), llegir_estat()
@@ -814,7 +835,8 @@ if __name__ == "__main__":
                "neteja": lambda: (lambda e: (neteja(e), desar_estat(e)))(llegir_estat()), "comprovar": comprovar, "verificar_info": verificar_info, "permisos": permisos,
                "descripcio": descripcio, "canal_configurar": canal_configurar, "canal_presentacio": canal_presentacio,
                "canal_descripcio": lambda: descripcio("canal_descripcio.txt", CANAL or sys.exit("Falta TELEGRAM_CANAL.")),
-               "canal_titol": canal_titol, "corregir": corregir}
+               "canal_titol": canal_titol, "corregir": corregir,
+               "esborrar_info_antic": esborrar_info_antic}
     accio = sys.argv[1] if len(sys.argv) > 1 else "diari"
     if accio not in accions:
         sys.exit(f"Acció desconeguda: {accio}")
