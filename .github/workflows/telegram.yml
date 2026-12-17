@@ -7,7 +7,7 @@ on:
       accio:
         description: Acció
         type: choice
-        options: [diari, configurar, reorganitzar, informacio, icones, republicar, arrencada, neteja, comprovar, verificar_info, permisos, descripcio, canal_configurar, canal_presentacio, canal_descripcio]
+        options: [diari, configurar, reorganitzar, informacio, icones, republicar, arrencada, neteja, comprovar, verificar_info, permisos, descripcio, canal_configurar, canal_presentacio, canal_descripcio, canal_titol]
         default: diari
   # Reserva si cron-job.org falla: 7:40 o 8:40 a Madrid segons l'horari d'hivern o d'estiu.
   # El bot no repeteix mai la publicació d'un mateix dia.
