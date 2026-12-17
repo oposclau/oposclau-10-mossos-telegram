@@ -9,6 +9,11 @@ Accions (python -m bot <accio>):
   neteja      Deixa cada àmbit amb les preguntes més recents (compte d'administració).
   comprovar   Valida el banc de preguntes i mostra l'estat.
   descripcio  Posa a la descripció del grup el text de textos/descripcio.txt (màx. 255 caràcters).
+  canal_configurar  Comprova que el bot és administrador del canal i crea al grup l'enllaç d'invitació «Canal».
+  canal_presentacio Publica i fixa al canal el missatge de presentació (textos/canal_presentacio.html).
+
+Canal públic (opcional): si la variable TELEGRAM_CANAL té el @usuari del canal, l'acció diari hi publica
+cada dia una pregunta (sense explicació) amb un botó a la resposta del grup, i els dilluns un resum.
 
 Secrets (GitHub Actions): TELEGRAM_BOT_TOKEN; per a la neteja dels dilluns,
 TG_ADMIN_API_ID, TG_ADMIN_API_HASH i TG_ADMIN_SESSION (compte d'administració d'Oposclau).
@@ -34,6 +39,7 @@ ESTAT = ARREL / "estat" / "estat.json"
 TEXTOS = ARREL / "textos"
 TZ = ZoneInfo("Europe/Madrid")
 XAT = os.environ.get("TELEGRAM_CHAT", "@oposclau_mossos")
+CANAL = os.environ.get("TELEGRAM_CANAL", "").strip()  # @usuari del canal públic; buit = sense canal
 
 AMBITS = ["A", "B", "C", "D"]
 # Icona de cada àmbit: es fa servir al títol de les preguntes i a la icona del topic.
@@ -234,6 +240,117 @@ def preguntes_del_dia(banc, estat, data):
         avisar(f"El {data.isoformat()} no s'han pogut publicar preguntes dels àmbits {', '.join(falten)}: "
                "no en queden d'aprovades al banc (àrea 14).")
     return tria
+
+
+# ---------------------------------------------------------------- canal públic
+# El grup té temes i no pot ser el grup de comentaris del canal: el canal porta al grup amb botons.
+PEU_CANAL = "Saps per què? La resposta explicada i la font són al grup 👇"
+
+
+def enllac_grup(thread, missatge=None):
+    usuari = XAT.lstrip("@")
+    return f"https://t.me/{usuari}/{thread}" + (f"/{missatge}" if missatge else "")
+
+
+def botons_canal(estat, reg):
+    """Botó a la resposta de la pregunta dins el grup i botó per entrar-hi amb l'enllaç «Canal»."""
+    files = []
+    if reg:  # si la pregunta ja s'ha esborrat del grup (neteja dels dilluns), només queda el botó d'entrar
+        files.append([{"text": "✅ Resposta explicada i font al grup",
+                       "url": enllac_grup(estat["topics"][reg["topic"]], reg["resposta"])}])
+    files.append([{"text": "👥 Entra al grup gratuït", "url": estat["canal"]["invitacio"]}])
+    return {"inline_keyboard": files}
+
+
+def canal_a_punt(estat):
+    if not CANAL:
+        return False
+    if not estat.get("canal", {}).get("invitacio"):
+        avisar("El canal no està configurat: cal llançar l'acció canal_configurar (amb el vistiplau d'un soci).")
+        return False
+    return True
+
+
+def canal_pregunta(tg, estat, banc, data):
+    """Publica al canal 1 pregunta d'avui (rotació A, B, C), com a qüestionari sense explicació."""
+    avui_s = data.isoformat()
+    canal = estat["canal"]
+    if canal.get("darrera") == avui_s:
+        return
+    ambit = "ABC"[data.toordinal() % 3]
+    del_dia = [r for r in estat["publicades"] if r["topic"] == "dia" and r["data"] == avui_s]
+    reg = next((r for r in del_dia if r["ambit"] == ambit), del_dia[0] if del_dia else None)
+    if not reg:
+        return
+    p = next((q for q in banc if q["id"] == reg["id"]), None)
+    if not p:
+        avisar(f"Canal: no s'ha trobat la pregunta {reg['id']} al banc.")
+        return
+    m = tg(
+        "sendPoll",
+        chat_id=canal["id"],
+        question=f"{ICONES[reg['ambit']]} Àmbit {reg['ambit']} · {reg['ambit']}.{reg['num']}\n{p['enunciat']}",
+        options=[{"text": f"{l}) {o}"} for l, o in zip("ABCD", p["opcions"])],
+        type="quiz",
+        correct_option_id="ABCD".index(p["correcta"]),
+        is_anonymous=True,
+        explanation=PEU_CANAL,
+        reply_markup=botons_canal(estat, reg),
+    )
+    canal.setdefault("publicades", []).append({"id": reg["id"], "data": avui_s, "missatge": m["message_id"]})
+    canal["darrera"] = avui_s
+
+
+def canal_actualitzar_botons(tg, estat):
+    """Quan una pregunta canvia de tema o s'esborra del grup, el botó del canal ha de seguir funcionant."""
+    actuals = {r["id"]: r for r in estat["publicades"]}
+    for c in estat["canal"].get("publicades", []):
+        reg = actuals.get(c["id"])
+        clau = f"{reg['topic']}/{reg['resposta']}" if reg else "-"
+        if c.get("enllac") == clau:
+            continue
+        try:
+            tg("editMessageReplyMarkup", chat_id=estat["canal"]["id"], message_id=c["missatge"],
+               reply_markup=botons_canal(estat, reg))
+            c["enllac"] = clau
+        except RuntimeError as err:
+            if "not modified" in str(err):
+                c["enllac"] = clau
+            else:
+                print(f"Avís: canal, botó del missatge {c['missatge']}: {err}")
+
+
+def canal_resum(tg, estat, data):
+    """Els dilluns: resum de la setmana passada amb el botó per entrar al grup."""
+    canal = estat["canal"]
+    if canal.get("darrer_resum") == data.isoformat():
+        return
+    inici = (data - dt.timedelta(days=7)).isoformat()
+    setmana = [r for r in estat["publicades"] if inici <= r["data"] < data.isoformat()]
+    if not setmana:
+        return
+    per_ambit = {a: len([r for r in setmana if r["ambit"] == a]) for a in AMBITS}
+    linies = "\n".join(f"{ICONES[a]} Àmbit {a}: {n} preguntes" for a, n in per_ambit.items() if n)
+    text = (f"📅 <b>La setmana passada al grup</b>: {len(setmana)} preguntes tipus examen, "
+            f"totes amb la resposta explicada i la font de la Guia d'estudi.\n\n{linies}\n\n"
+            "Cada dia a les 7:30, preguntes noves. Gratuït i en català.")
+    tg("sendMessage", chat_id=canal["id"], text=text, parse_mode="HTML",
+       reply_markup={"inline_keyboard": [[{"text": "👥 Entra al grup gratuït", "url": canal["invitacio"]}]]})
+    canal["darrer_resum"] = data.isoformat()
+
+
+def canal_diari(tg, estat, banc, data):
+    """Part del canal de l'acció diari. Si falla, avisa però no atura la publicació del grup."""
+    if not canal_a_punt(estat):
+        return
+    try:
+        canal_actualitzar_botons(tg, estat)
+        if data.weekday() == 0:
+            canal_resum(tg, estat, data)
+        canal_pregunta(tg, estat, banc, data)
+    except Exception as err:
+        avisar(f"Canal: no s'ha pogut publicar ({err}).")
+    desar_estat(estat)
 
 
 # ---------------------------------------------------------------- avisos (issues de GitHub)
@@ -489,6 +606,7 @@ def diari():
         desar_estat(estat)
     estat["darrer_diari"] = ara.date().isoformat()
     desar_estat(estat)
+    canal_diari(tg, estat, banc, ara.date())
     anotar_full([r for r in estat["publicades"] if r["topic"] == "dia" and r["data"] == ara.date().isoformat()])
     if ara.weekday() == 3:  # els dijous, avís d'existències
         comprovar_existencies(banc, estat)
@@ -570,10 +688,55 @@ def descripcio():
     print(f"Descripció actualitzada ({len(text)} caràcters):", text)
 
 
+def canal_configurar():
+    """Comprova el canal i el bot com a administrador, i crea al grup l'enllaç d'invitació «Canal»."""
+    if not CANAL:
+        sys.exit("Falta la variable TELEGRAM_CANAL (@usuari del canal).")
+    tg, estat = bot(), llegir_estat()
+    canal = tg("getChat", chat_id=CANAL)
+    if canal.get("type") != "channel":
+        sys.exit(f"{CANAL} no és un canal.")
+    jo = tg("getMe")
+    m = tg("getChatMember", chat_id=canal["id"], user_id=jo["id"])
+    print("Canal:", canal.get("title"), "·", CANAL, "· bot:", m.get("status"),
+          "· publicar:", m.get("can_post_messages"), "· editar:", m.get("can_edit_messages"))
+    if m.get("status") != "administrator" or not m.get("can_post_messages") or not m.get("can_edit_messages"):
+        sys.exit("El bot ha de ser administrador del canal amb permís per publicar i editar missatges.")
+    dades = estat.setdefault("canal", {})
+    dades["id"] = canal["id"]
+    if not dades.get("invitacio"):
+        enllac = tg("createChatInviteLink", chat_id=estat["xat_id"] or XAT, name="Canal")
+        dades["invitacio"] = enllac["invite_link"]
+    desar_estat(estat)
+    print("Enllaç d'invitació «Canal» del grup:", dades["invitacio"])
+    print("Descripció actual del canal:", (canal.get("description") or "(cap)"))
+
+
+def canal_presentacio():
+    """Publica i fixa al canal el missatge de presentació (textos/canal_presentacio.html)."""
+    tg, estat = bot(), llegir_estat()
+    if not CANAL or not estat.get("canal", {}).get("invitacio"):
+        sys.exit("Primer cal llançar l'acció canal_configurar.")
+    canal = estat["canal"]
+    text = (TEXTOS / "canal_presentacio.html").read_text(encoding="utf-8").strip()
+    teclat = {"inline_keyboard": [[{"text": "👥 Entra al grup gratuït", "url": canal["invitacio"]}]]}
+    if canal.get("presentacio"):
+        tg("editMessageText", chat_id=canal["id"], message_id=canal["presentacio"], text=text, parse_mode="HTML",
+           link_preview_options={"is_disabled": True}, reply_markup=teclat)
+        print("Presentació del canal actualitzada.")
+        return
+    m = tg("sendMessage", chat_id=canal["id"], text=text, parse_mode="HTML",
+           link_preview_options={"is_disabled": True}, reply_markup=teclat)
+    tg("pinChatMessage", chat_id=canal["id"], message_id=m["message_id"], disable_notification=True)
+    canal["presentacio"] = m["message_id"]
+    desar_estat(estat)
+    print("Presentació del canal publicada i fixada.")
+
+
 if __name__ == "__main__":
     accions = {"configurar": configurar, "reorganitzar": reorganitzar, "informacio": informacio, "icones": icones, "republicar": republicar, "arrencada": arrencada, "diari": diari,
                "neteja": lambda: (lambda e: (neteja(e), desar_estat(e)))(llegir_estat()), "comprovar": comprovar, "verificar_info": verificar_info, "permisos": permisos,
-               "descripcio": descripcio}
+               "descripcio": descripcio, "canal_configurar": canal_configurar, "canal_presentacio": canal_presentacio}
     accio = sys.argv[1] if len(sys.argv) > 1 else "diari"
     if accio not in accions:
         sys.exit(f"Acció desconeguda: {accio}")

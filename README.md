@@ -10,6 +10,8 @@ Documentació de l'àrea: Notion › Àrees de treball › *10 · Mossos · Tele
 | --- | --- | --- |
 | Cada dia, 7:30 (Europe/Madrid) | Passa les preguntes d'ahir de «Pregunta del dia» al seu àmbit i publica les d'avui: A, B i C cada dia; D dilluns, dimecres i divendres | Bot |
 | Dilluns, 7:30 | Deixa cada àmbit amb les 7 preguntes més recents (3 a l'Àmbit D) | Compte d'administració d'Oposclau |
+| Cada dia, 7:30 (si hi ha canal) | Publica al canal públic 1 pregunta d'avui (rotació A, B, C) sense explicació, amb els botons «Resposta explicada i font al grup» i «Entra al grup gratuït» | Bot |
+| Dilluns, 7:30 (si hi ha canal) | Publica al canal el resum de la setmana passada amb el botó per entrar al grup | Bot |
 | Dijous | Obre un *issue* si queden menys de 2 setmanes de preguntes al banc | Bot |
 
 Límits: Pregunta del dia 3–4; Àmbits A, B i C 7–14; Àmbit D 3–6.
@@ -22,6 +24,7 @@ Cada pregunta és un qüestionari (quiz) A–D i, a sota, la resposta amb l'expl
 - `preguntes/banc.json`: preguntes aprovades (provisional fins que l'àrea 14 tingui el banc definitiu).
 - `estat/estat.json`: topics i missatges publicats. L'escriu el bot; no s'edita a mà.
 - `textos/descripcio.txt`: descripció del grup (Informació del grup, màx. 255 caràcters). S'aplica amb l'acció `descripcio`, només amb el vistiplau d'un soci.
+- `textos/canal_descripcio.txt` i `textos/canal_presentacio.html`: descripció i missatge fixat del canal públic.
 - `textos/`: informació oficial (fixada al seu topic) i normes i benvinguda (fixades al Xat lliure).
 - `.github/workflows/telegram.yml`: execució a GitHub Actions. La llança cron-job.org a les 7:30; hi ha una execució de reserva a les 7:40/8:40.
 
@@ -35,6 +38,17 @@ Cada pregunta és un qüestionari (quiz) A–D i, a sota, la resposta amb l'expl
 | `TG_ADMIN_API_ID`, `TG_ADMIN_API_HASH`, `TG_ADMIN_SESSION` | Compte d'administració per a la neteja dels dilluns |
 
 Mai s'escriuen tokens, sessions ni contrasenyes al codi, a xats o a documents.
+
+## Canal públic
+
+El canal és l'aparador públic: hi surt la pregunta i el grup dona la resposta explicada. El grup té temes, i Telegram no permet que un grup amb temes sigui el grup de comentaris d'un canal; per això el canal porta al grup amb botons.
+
+1. Una persona crea el canal (el propietari no pot ser el bot) i hi afegeix @Oposclau_mossos_bot com a administrador amb permís per publicar i editar missatges.
+2. A GitHub, *Settings › Secrets and variables › Actions › Variables*, es crea la variable `TELEGRAM_CANAL` amb el @usuari del canal.
+3. Acció `canal_configurar`: comprova els permisos i crea al grup l'enllaç d'invitació «Canal» (serveix per comptar quanta gent entra des del canal).
+4. Acció `canal_presentacio`: publica i fixa el missatge de presentació. Si es torna a llançar, l'edita.
+
+A partir d'aquí, l'acció `diari` hi publica sola. Quan una pregunta passa de «Pregunta del dia» al seu àmbit, el bot actualitza el botó del canal perquè continuï portant a la resposta. Si alguna cosa del canal falla, s'obre un *issue* i la publicació del grup continua igual.
 
 ## Banc de preguntes
 
