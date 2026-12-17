@@ -541,6 +541,13 @@ def permisos():
         tid = estat["topics"][clau]
         prova(nom, "closeForumTopic" if tancat else "reopenForumTopic", message_thread_id=tid)
     prova("General", "closeGeneralForumTopic")
+    # Els membres no poden crear, reobrir ni editar temes, ni fixar ni canviar la informació del grup.
+    actuals = tg("getChat", chat_id=xat).get("permissions", {})
+    nous = {k: v for k, v in actuals.items() if k.startswith("can_") and k != "can_edit_tag"}
+    nous.update(can_manage_topics=False, can_pin_messages=False, can_change_info=False)
+    if nous != {k: actuals.get(k) for k in nous}:
+        tg("setChatPermissions", chat_id=xat, permissions=nous, use_independent_chat_permissions=True)
+        print("Permisos dels membres corregits")
     xatinfo = tg("getChat", chat_id=xat)
     print("Permisos dels membres:", json.dumps(xatinfo.get("permissions", {})))
     jo = tg("getMe")
