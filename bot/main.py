@@ -12,6 +12,7 @@ Accions (python -m bot <accio>):
   canal_configurar  Comprova que el bot és administrador del canal i crea al grup l'enllaç d'invitació «Canal».
   canal_descripcio  Posa a la descripció del canal el text de textos/canal_descripcio.txt (cal el permís
                     de canviar la informació del canal).
+  canal_titol       Posa al canal el títol de textos/canal_titol.txt (màx. 128 caràcters; mateix permís).
   canal_presentacio Publica i fixa al canal el missatge de presentació (textos/canal_presentacio.html).
 
 Canal públic (opcional): si la variable TELEGRAM_CANAL té el @usuari del canal, l'acció diari hi publica
@@ -690,6 +691,22 @@ def descripcio(fitxer="descripcio.txt", xat_nom=None):
     print(f"Descripció actualitzada ({len(text)} caràcters):", text)
 
 
+def canal_titol():
+    """Posa el títol del canal amb el text de textos/canal_titol.txt."""
+    if not CANAL:
+        sys.exit("Falta la variable TELEGRAM_CANAL (@usuari del canal).")
+    tg = bot()
+    text = (TEXTOS / "canal_titol.txt").read_text(encoding="utf-8").strip()
+    if not text or len(text) > 128:
+        sys.exit(f"El títol ha de tenir entre 1 i 128 caràcters (ara en té {len(text)}).")
+    canal = tg("getChat", chat_id=CANAL)
+    if (canal.get("title") or "").strip() == text:
+        print("El títol ja és aquest; no cal canviar-lo.")
+        return
+    tg("setChatTitle", chat_id=canal["id"], title=text)
+    print(f"Títol del canal actualitzat ({len(text)} caràcters):", text)
+
+
 def canal_configurar():
     """Comprova el canal i el bot com a administrador, i crea al grup l'enllaç d'invitació «Canal»."""
     if not CANAL:
@@ -739,7 +756,8 @@ if __name__ == "__main__":
     accions = {"configurar": configurar, "reorganitzar": reorganitzar, "informacio": informacio, "icones": icones, "republicar": republicar, "arrencada": arrencada, "diari": diari,
                "neteja": lambda: (lambda e: (neteja(e), desar_estat(e)))(llegir_estat()), "comprovar": comprovar, "verificar_info": verificar_info, "permisos": permisos,
                "descripcio": descripcio, "canal_configurar": canal_configurar, "canal_presentacio": canal_presentacio,
-               "canal_descripcio": lambda: descripcio("canal_descripcio.txt", CANAL or sys.exit("Falta TELEGRAM_CANAL."))}
+               "canal_descripcio": lambda: descripcio("canal_descripcio.txt", CANAL or sys.exit("Falta TELEGRAM_CANAL.")),
+               "canal_titol": canal_titol}
     accio = sys.argv[1] if len(sys.argv) > 1 else "diari"
     if accio not in accions:
         sys.exit(f"Acció desconeguda: {accio}")
