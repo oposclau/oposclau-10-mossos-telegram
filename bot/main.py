@@ -191,6 +191,17 @@ def publicar(tg, estat, p, topic, data):
     amb = p["ambit"]
     num = estat["comptador"].get(amb, 0) + 1
     estat["comptador"][amb] = num
+    enquesta, resposta = enviar(tg, estat, p, topic, num)
+    estat["usades"].append(p["id"])
+    estat["publicades"].append(
+        {"id": p["id"], "ambit": amb, "num": num, "topic": topic, "data": data.isoformat(),
+         "enquesta": enquesta, "resposta": resposta}
+    )
+
+
+def enviar(tg, estat, p, topic, num):
+    """Envia el qüestionari i, a sota, la resposta en spoiler. Retorna els dos message_id."""
+    amb = p["ambit"]
     enquesta = tg(
         "sendPoll",
         chat_id=estat["xat_id"],
@@ -209,11 +220,7 @@ def publicar(tg, estat, p, topic, data):
         parse_mode="HTML",
         reply_parameters={"message_id": enquesta["message_id"]},
     )
-    estat["usades"].append(p["id"])
-    estat["publicades"].append(
-        {"id": p["id"], "ambit": amb, "num": num, "topic": topic, "data": data.isoformat(),
-         "enquesta": enquesta["message_id"], "resposta": resposta["message_id"]}
-    )
+    return enquesta["message_id"], resposta["message_id"]
 
 
 def traslladar(tg, estat, reg):
@@ -480,6 +487,56 @@ def republicar():
     desar_estat(estat)
     print(f"Esborrats {len(ids)} missatges.")
     arrencada()
+
+
+def corregir():
+    """Corregeix preguntes ja publicades amb el text actual del banc.
+
+    CORREGIR_RESPOSTES: ids separats per comes; s'edita la resposta (spoiler), sense perdre res.
+    CORREGIR_ENQUESTES: ids separats per comes; Telegram no deixa editar un qüestionari, així que
+    es publica de nou al mateix tema i amb el mateix número (es perden els vots) i s'esborra l'antic.
+    Un bot només pot esborrar missatges de menys de 48 h: si no pot, ho avisa i cal esborrar-lo a mà.
+    """
+    ids = lambda k: [i.strip() for i in os.environ.get(k, "").split(",") if i.strip()]
+    respostes, enquestes = ids("CORREGIR_RESPOSTES"), ids("CORREGIR_ENQUESTES")
+    if not respostes and not enquestes:
+        sys.exit("Cal indicar CORREGIR_RESPOSTES o CORREGIR_ENQUESTES.")
+    tg, estat, banc = bot(), llegir_estat(), {p["id"]: p for p in llegir_banc()}
+    regs = {r["id"]: r for r in estat["publicades"]}
+    falten = [i for i in respostes + enquestes if i not in regs or i not in banc]
+    if falten:
+        sys.exit(f"No es troben publicades o al banc: {', '.join(falten)}")
+    xat, pendents = estat["xat_id"], []
+    for i in enquestes:
+        reg, p = regs[i], banc[i]
+        velles = (reg["enquesta"], reg["resposta"])
+        enquesta, resposta = enviar(tg, estat, p, reg["topic"], reg["num"])
+        reg.update(enquesta=enquesta, resposta=resposta)
+        desar_estat(estat)
+        for m in velles:
+            try:
+                tg("deleteMessage", chat_id=xat, message_id=m)
+            except RuntimeError as err:
+                pendents.append(m)
+                print(f"Avís: no s'ha pogut esborrar {m}: {err}")
+        print(f"{i}: qüestionari tornat a publicar ({reg['topic']}, {reg['ambit']}.{reg['num']}).")
+    for i in respostes:
+        if i in enquestes:
+            continue
+        try:
+            tg("editMessageText", chat_id=xat, message_id=regs[i]["resposta"], text=text_resposta(banc[i]),
+               parse_mode="HTML")
+            print(f"{i}: resposta editada.")
+        except RuntimeError as err:
+            if "not modified" not in str(err):
+                raise
+            print(f"{i}: la resposta ja era correcta.")
+    if enquestes and canal_a_punt(estat):
+        canal_actualitzar_botons(tg, estat)
+    desar_estat(estat)
+    if pendents:
+        avisar("Correcció de preguntes: el bot no ha pogut esborrar aquests missatges antics del grup "
+               f"(cal fer-ho a mà amb el compte d'administració): {', '.join(map(str, pendents))}")
 
 
 def informacio():
@@ -757,7 +814,7 @@ if __name__ == "__main__":
                "neteja": lambda: (lambda e: (neteja(e), desar_estat(e)))(llegir_estat()), "comprovar": comprovar, "verificar_info": verificar_info, "permisos": permisos,
                "descripcio": descripcio, "canal_configurar": canal_configurar, "canal_presentacio": canal_presentacio,
                "canal_descripcio": lambda: descripcio("canal_descripcio.txt", CANAL or sys.exit("Falta TELEGRAM_CANAL.")),
-               "canal_titol": canal_titol}
+               "canal_titol": canal_titol, "corregir": corregir}
     accio = sys.argv[1] if len(sys.argv) > 1 else "diari"
     if accio not in accions:
         sys.exit(f"Acció desconeguda: {accio}")

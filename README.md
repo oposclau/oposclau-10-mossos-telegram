@@ -21,6 +21,7 @@ Cada pregunta és un qüestionari (quiz) A–D i, a sota, la resposta amb l'expl
 ## Peces
 
 - `bot/main.py`: el bot (accions `configurar`, `arrencada`, `diari`, `neteja`, `comprovar`).
+- Acció `corregir`: corregeix preguntes ja publicades amb el text actual del banc. `respostes` (ids) edita la resposta en spoiler sense perdre res; `enquestes` (ids) torna a publicar el qüestionari al mateix tema i amb el mateix número i esborra l'antic (Telegram no deixa editar qüestionaris: es perden els vots; el bot només pot esborrar missatges de menys de 48 h). Només amb el vistiplau d'un soci.
 - `preguntes/banc.json`: preguntes aprovades (provisional fins que l'àrea 14 tingui el banc definitiu).
 - `estat/estat.json`: topics i missatges publicats. L'escriu el bot; no s'edita a mà.
 - `textos/descripcio.txt`: descripció del grup (Informació del grup, màx. 255 caràcters). S'aplica amb l'acció `descripcio`, només amb el vistiplau d'un soci.
