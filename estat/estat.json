@@ -293,37 +293,64 @@
    "id": "MOS-A-TG-010",
    "ambit": "A",
    "num": 10,
-   "topic": "dia",
+   "topic": "A",
    "data": "2026-12-16",
-   "enquesta": 166,
-   "resposta": 167
+   "enquesta": 175,
+   "resposta": 176
   },
   {
    "id": "MOS-B-TG-010",
    "ambit": "B",
    "num": 10,
-   "topic": "dia",
+   "topic": "B",
    "data": "2026-12-16",
-   "enquesta": 168,
-   "resposta": 169
+   "enquesta": 177,
+   "resposta": 178
   },
   {
    "id": "MOS-C-TG-010",
    "ambit": "C",
    "num": 10,
-   "topic": "dia",
+   "topic": "C",
    "data": "2026-12-16",
-   "enquesta": 170,
-   "resposta": 171
+   "enquesta": 179,
+   "resposta": 180
   },
   {
    "id": "MOS-D-TG-005",
    "ambit": "D",
    "num": 5,
-   "topic": "dia",
+   "topic": "D",
    "data": "2026-12-16",
-   "enquesta": 172,
-   "resposta": 173
+   "enquesta": 181,
+   "resposta": 182
+  },
+  {
+   "id": "MOS-A-TG-011",
+   "ambit": "A",
+   "num": 11,
+   "topic": "dia",
+   "data": "2026-12-17",
+   "enquesta": 183,
+   "resposta": 184
+  },
+  {
+   "id": "MOS-B-TG-011",
+   "ambit": "B",
+   "num": 11,
+   "topic": "dia",
+   "data": "2026-12-17",
+   "enquesta": 185,
+   "resposta": 186
+  },
+  {
+   "id": "MOS-C-TG-011",
+   "ambit": "C",
+   "num": 11,
+   "topic": "dia",
+   "data": "2026-12-17",
+   "enquesta": 187,
+   "resposta": 188
   }
  ],
  "usades": [
@@ -361,13 +388,16 @@
   "MOS-A-TG-010",
   "MOS-B-TG-010",
   "MOS-C-TG-010",
-  "MOS-D-TG-005"
+  "MOS-D-TG-005",
+  "MOS-A-TG-011",
+  "MOS-B-TG-011",
+  "MOS-C-TG-011"
  ],
  "comptador": {
-  "A": 10,
-  "B": 10,
-  "C": 10,
+  "A": 11,
+  "B": 11,
+  "C": 11,
   "D": 5
  },
- "darrer_diari": "2026-12-16"
+ "darrer_diari": "2026-12-17"
 }
