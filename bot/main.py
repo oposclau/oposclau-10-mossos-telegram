@@ -17,6 +17,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -354,6 +355,74 @@ def republicar():
     arrencada()
 
 
+def informacio():
+    """Publica o actualitza l'índex i les fitxes del tema «Informació oficial» (textos/info/).
+
+    Cada fitxa és un missatge propi: si ja existeix, s'edita; si no, es publica. L'índex
+    (missatge fixat) enllaça a cada fitxa. Els PDF de fitxers.json es pugen sota la seva fitxa.
+    """
+    tg, estat = bot(), llegir_estat()
+    xat, tema = estat["xat_id"], estat["topics"]["info"]
+    info = estat.setdefault("info", {})
+    carpeta = TEXTOS / "info"
+    fitxes = sorted(f for f in carpeta.glob("*.html") if not f.name.startswith("00_"))
+    fitxers = json.loads((carpeta / "fitxers.json").read_text(encoding="utf-8"))
+    opcions = {"parse_mode": "HTML", "link_preview_options": {"is_disabled": True}}
+
+    def edita(mid, text):
+        try:
+            tg("editMessageText", chat_id=xat, message_id=mid, text=text, **opcions)
+        except RuntimeError as err:
+            if "not modified" not in str(err):
+                raise
+
+    if "index" not in info:
+        # L'índex nou substitueix el missatge fixat antic del tema.
+        try:
+            tg("unpinAllForumTopicMessages", chat_id=xat, message_thread_id=tema)
+        except RuntimeError as err:
+            print(f"Avís en desfixar el tema: {err}")
+        info["index"] = tg("sendMessage", chat_id=xat, message_thread_id=tema,
+                           text="📌 Informació oficial", **opcions)["message_id"]
+        desar_estat(estat)
+
+    for f in fitxes:
+        text = f.read_text(encoding="utf-8")
+        if f.stem in info:
+            edita(info[f.stem], text)
+        else:
+            info[f.stem] = tg("sendMessage", chat_id=xat, message_thread_id=tema, text=text,
+                              **opcions)["message_id"]
+            desar_estat(estat)
+            for i, doc in enumerate(fitxers.get(f.stem, [])):
+                r = requests.get(doc["url"], timeout=120)
+                r.raise_for_status()
+                time.sleep(3.2)
+                res = requests.post(tg.url + "sendDocument", timeout=300, data={
+                    "chat_id": xat, "message_thread_id": tema, "caption": doc["text"]},
+                    files={"document": (doc["nom"], r.content, "application/pdf")}).json()
+                if not res.get("ok"):
+                    raise RuntimeError(f"sendDocument: {res.get('description')}")
+                info[f"{f.stem}_pdf{i + 1}"] = res["result"]["message_id"]
+                desar_estat(estat)
+
+    usuari = XAT.lstrip("@")
+    linies = []
+    for n, f in enumerate(fitxes, 1):
+        primera = f.read_text(encoding="utf-8").splitlines()[0]
+        titol = html.unescape(re.sub(r"<[^>]+>", "", primera)).strip()
+        linies.append(f'{n}. <a href="https://t.me/{usuari}/{tema}/{info[f.stem]}">{html.escape(titol)}</a>')
+    index = (carpeta / "00_index.html").read_text(encoding="utf-8")
+    index = index.replace("{INDEX}", "\n".join(linies)).replace("{DATA}", avui().strftime("%d/%m/%Y"))
+    edita(info["index"], index)
+    try:
+        tg("pinChatMessage", chat_id=xat, message_id=info["index"], disable_notification=True)
+    except RuntimeError as err:
+        print(f"Avís en fixar l'índex: {err}")
+    desar_estat(estat)
+    print("Informació oficial actualitzada:", json.dumps(info))
+
+
 def reorganitzar():
     """Elimina el topic antic "Normes i benvinguda" i fixa les normes al Xat lliure."""
     tg, estat = bot(), llegir_estat()
@@ -433,7 +502,7 @@ def comprovar():
 
 
 if __name__ == "__main__":
-    accions = {"configurar": configurar, "reorganitzar": reorganitzar, "icones": icones, "republicar": republicar, "arrencada": arrencada, "diari": diari,
+    accions = {"configurar": configurar, "reorganitzar": reorganitzar, "informacio": informacio, "icones": icones, "republicar": republicar, "arrencada": arrencada, "diari": diari,
                "neteja": lambda: (lambda e: (neteja(e), desar_estat(e)))(llegir_estat()), "comprovar": comprovar}
     accio = sys.argv[1] if len(sys.argv) > 1 else "diari"
     if accio not in accions:
