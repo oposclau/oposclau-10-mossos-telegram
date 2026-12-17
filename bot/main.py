@@ -711,7 +711,19 @@ def esborrar_info_antic():
     tg, estat = bot(), llegir_estat()
     xat, tema = estat["xat_id"], estat["topics"]["info"]
     text = (TEXTOS / "info.html").read_text(encoding="utf-8")
-    ids = [int(x) for x in os.environ.get("CORREGIR_RESPOSTES", "").split(",") if x.strip().isdigit()]
+    camp = os.environ.get("CORREGIR_RESPOSTES", "").strip()
+    if camp.startswith("rang:"):
+        # Comprovació sense tocar res: editMessageLiveLocation només funciona amb ubicacions en directe,
+        # així que en qualsevol altre missatge falla; l'error diu si el missatge existeix o no.
+        a, b = (int(x) for x in camp[5:].split("-"))
+        for mid in range(a, b + 1):
+            try:
+                tg("editMessageLiveLocation", chat_id=xat, message_id=mid, latitude=41.39, longitude=2.17)
+                print(mid, "ubicació (inesperat)")
+            except RuntimeError as err:
+                print(mid, str(err).split(": ", 1)[-1])
+        return
+    ids = [int(x) for x in camp.split(",") if x.strip().isdigit()]
     if not ids:
         # Sense ids: només es comprova quins missatges hi ha després de la creació del tema (sense tocar-los).
         for mid in range(tema + 1, tema + 40):
