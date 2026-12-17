@@ -5,13 +5,13 @@
   "tema": "A.1",
   "enunciat": "Segons la Guia d'estudi, entre quins segles se situa el naixement de Catalunya?",
   "opcions": [
-   "Entre els segles vii i viii",
-   "Entre els segles ix i x",
-   "Entre els segles xi i xii",
-   "Entre els segles xiii i xiv"
+   "Entre els segles VII i VIII",
+   "Entre els segles IX i X",
+   "Entre els segles XI i XII",
+   "Entre els segles XIII i XIV"
   ],
   "correcta": "B",
-  "explicacio": "La Guia situa el naixement de Catalunya entre els segles ix i x, com a conseqüència de la feblesa de la monarquia franca i de l'enfortiment dels comtats catalans.",
+  "explicacio": "La Guia situa el naixement de Catalunya entre els segles IX i X, com a conseqüència de la feblesa de la monarquia franca i de l'enfortiment dels comtats catalans.",
   "font": "Guia d'estudi (juny 2026), tema A.1, Idees força, p. 19",
   "estat": "aprovada"
  },
@@ -27,7 +27,7 @@
    "Entre 1843 i 1845"
   ],
   "correcta": "C",
-  "explicacio": "La institucionalització dels Mossos d'Esquadra va tenir lloc entre 1719 i 1721. Durant el segle xviii es van convertir en un precedent de la policia moderna.",
+  "explicacio": "La institucionalització dels Mossos d'Esquadra va tenir lloc entre 1719 i 1721. Durant el segle XVIII es van convertir en un precedent de la policia moderna.",
   "font": "Guia d'estudi (juny 2026), tema A.3, Idees força, p. 38",
   "estat": "aprovada"
  },
@@ -163,7 +163,7 @@
   "id": "MOS-A-TG-011",
   "ambit": "A",
   "tema": "A.2",
-  "enunciat": "Amb quin nom es coneix el moviment de recuperació cultural del segle xix que pretén recuperar la consciència diferencial catalana a través de la cultura?",
+  "enunciat": "Amb quin nom es coneix el moviment de recuperació cultural del segle XIX que pretén recuperar la consciència diferencial catalana a través de la cultura?",
   "opcions": [
    "El Noucentisme",
    "La Renaixença",
@@ -171,7 +171,7 @@
    "El Modernisme"
   ],
   "correcta": "B",
-  "explicacio": "Paral·lelament al catalanisme polític, al segle xix apareix la Renaixença, un moviment de recuperació cultural que pretén recuperar la consciència diferencial catalana a través de la cultura.",
+  "explicacio": "Paral·lelament al catalanisme polític, al segle XIX apareix la Renaixença, un moviment de recuperació cultural que pretén recuperar la consciència diferencial catalana a través de la cultura.",
   "font": "Guia d'estudi (juny 2026), tema A.2, Idees força, p. 30",
   "estat": "aprovada"
  },
@@ -203,7 +203,7 @@
    "El 1843"
   ],
   "correcta": "D",
-  "explicacio": "El desenvolupament de les guàrdies urbanes va ser important a partir del segle xix amb el creixement urbanístic, i en destaca la formació de la Guàrdia Urbana de Barcelona el 1843.",
+  "explicacio": "El desenvolupament de les guàrdies urbanes va ser important a partir del segle XIX amb el creixement urbanístic, i en destaca la formació de la Guàrdia Urbana de Barcelona el 1843.",
   "font": "Guia d'estudi (juny 2026), tema A.3, Idees força, p. 38",
   "estat": "aprovada"
  },
@@ -211,7 +211,7 @@
   "id": "MOS-A-TG-014",
   "ambit": "A",
   "tema": "A.1",
-  "enunciat": "Quines institucions polítiques catalanes neixen al segle xiv, segons la Guia d'estudi?",
+  "enunciat": "Quines institucions polítiques catalanes neixen al segle XIV, segons la Guia d'estudi?",
   "opcions": [
    "El Parlament de Catalunya i la Mancomunitat",
    "La Mancomunitat i la Diputació provincial",
@@ -219,7 +219,7 @@
    "Les Corts Catalanes i la Diputació del General o Generalitat"
   ],
   "correcta": "D",
-  "explicacio": "Al segle xiv neixen les Corts Catalanes, amb funcions legislatives, i la Diputació del General o Generalitat, amb tasques executives, així com el Consell de Cent. La Mancomunitat és del segle xx.",
+  "explicacio": "Al segle XIV neixen les Corts Catalanes, amb funcions legislatives, i la Diputació del General o Generalitat, amb tasques executives, així com el Consell de Cent. La Mancomunitat és del segle XX.",
   "font": "Guia d'estudi (juny 2026), tema A.1, Idees força, p. 19",
   "estat": "aprovada"
  },
