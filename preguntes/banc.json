@@ -766,5 +766,645 @@
   "explicacio": "Les esmenes estableixen que Catalunya té 42 comarques i l'Aran, que és una entitat territorial singular.",
   "font": "Esmenes de setembre de 2026 a la Guia d'estudi, tema A.5",
   "estat": "aprovada"
+ },
+ {
+  "id": "MOS-A-0001",
+  "ambit": "A",
+  "tema": "A.6",
+  "enunciat": "Segons la Guia d'estudi, quantes persones desplaçades forçosament hi havia al món a finals de 2024, segons l'ACNUR?",
+  "opcions": [
+   "304 milions.",
+   "123,2 milions.",
+   "37,4 milions.",
+   "3,7 milions."
+  ],
+  "correcta": "B",
+  "explicacio": "La Guia recull que, segons l'ACNUR, a finals de 2024 hi havia 123,2 milions de persones desplaçades forçosament. Els 304 milions corresponen a les persones que vivien fora del seu territori d'origen, segons les Nacions Unides.",
+  "font": "Guia d'estudi (juny 2026), tema A.6, 1.1 Les migracions contemporànies, p. 68",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-A-0002",
+  "ambit": "A",
+  "tema": "A.6",
+  "enunciat": "Segons la Guia d'estudi, quin és el termini normal de residència legal per obtenir la nacionalitat espanyola per residència?",
+  "opcions": [
+   "2 anys.",
+   "5 anys.",
+   "15 anys.",
+   "10 anys."
+  ],
+  "correcta": "D",
+  "explicacio": "La Guia indica que el termini normal són 10 anys, tot i que per a alguns col·lectius és menor: 5 anys per als refugiats i 2 anys per als iberoamericans, filipins, equatoguineans, portuguesos i persones d'origen sefardí.",
+  "font": "Guia d'estudi (juny 2026), tema A.6, 1.2 La immigració a Espanya i Catalunya, p. 69",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-A-0003",
+  "ambit": "A",
+  "tema": "A.6",
+  "enunciat": "Segons les dades de la Guia d'estudi, quin percentatge de la població total de Catalunya era de nacionalitat estrangera l'any 2025?",
+  "opcions": [
+   "El 15,9 %.",
+   "El 24,3 %.",
+   "El 18,7 %.",
+   "El 12,8 %."
+  ],
+  "correcta": "C",
+  "explicacio": "La taula de la Guia (dades de l'Idescat) dona per al 2025 una població estrangera d'1.522.819 persones, el 18,7 % del total. El 24,3 % és el pes dels europeus comunitaris sobre el total d'estrangers.",
+  "font": "Guia d'estudi (juny 2026), tema A.6, 1.3 La dinàmica migratòria, p. 72",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-A-0004",
+  "ambit": "A",
+  "tema": "A.6",
+  "enunciat": "Segons les dades del 2021 que recull la Guia d'estudi, quin és el col·lectiu estranger més nombrós a Catalunya?",
+  "opcions": [
+   "El marroquí.",
+   "El xinès.",
+   "L'italià.",
+   "El pakistanès."
+  ],
+  "correcta": "A",
+  "explicacio": "Segons la Guia (dades del 2021), el col·lectiu més nombrós és el marroquí, que representa més del 19 % de tots els estrangers, seguit del romanès, l'italià i el xinès.",
+  "font": "Guia d'estudi (juny 2026), tema A.6, 1.3 La dinàmica migratòria, p. 73",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-A-0005",
+  "ambit": "A",
+  "tema": "A.6",
+  "enunciat": "Quina llei catalana regula l'acollida de les persones immigrades i de les retornades a Catalunya?",
+  "opcions": [
+   "La Llei 17/2015, de 21 de juliol.",
+   "La Llei 5/2008, del 24 d'abril.",
+   "La Llei 10/2010, de 7 de maig.",
+   "La Llei 8/2006, del 5 de juliol."
+  ],
+  "correcta": "C",
+  "explicacio": "La Guia esmenta que el 2010 s'aprova la Llei 10/2010, de 7 de maig, d'acollida de les persones immigrades i de les retornades a Catalunya. Les altres lleis tracten d'igualtat, violència masclista i conciliació.",
+  "font": "Guia d'estudi (juny 2026), tema A.6, 2.2 Política migratòria d'Espanya i Catalunya, p. 76",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-A-0006",
+  "ambit": "A",
+  "tema": "A.6",
+  "enunciat": "Segons la Guia d'estudi, quin òrgan de consulta i participació per a les polítiques de gestió del fet migratori es va crear el 2008, amb el Pacte nacional per a la immigració?",
+  "opcions": [
+   "L'Observatori Permanent de la Immigració.",
+   "La Taula de Ciutadania i Immigració.",
+   "El Consell de Treball, Econòmic i Social.",
+   "La Comissió de Ciutadania i Acollida."
+  ],
+  "correcta": "B",
+  "explicacio": "La Guia explica que el 2008 s'aprova el Pacte nacional per a la immigració i es crea la Taula de Ciutadania i Immigració, òrgan de consulta i participació que promou la Generalitat.",
+  "font": "Guia d'estudi (juny 2026), tema A.6, 2.2 Política migratòria d'Espanya i Catalunya, p. 76",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-A-0007",
+  "ambit": "A",
+  "tema": "A.6",
+  "enunciat": "Segons la Guia d'estudi, amb quina norma estatal es fa una regulació específica per combatre totes les manifestacions de discriminació per raó de sexe?",
+  "opcions": [
+   "La Llei 39/1999, de 5 de novembre.",
+   "La Llei 12/2007, d'11 d'octubre.",
+   "La Llei 8/2006, del 5 de juliol.",
+   "La Llei 3/2007, de 22 de març."
+  ],
+  "correcta": "D",
+  "explicacio": "La Guia assenyala que no és fins a la Llei 3/2007, de 22 de març, per a la igualtat efectiva entre dones i homes, que es fa una regulació específica contra la discriminació per raó de sexe. La Llei 39/1999 tractava la conciliació.",
+  "font": "Guia d'estudi (juny 2026), tema A.6, 4. Polítiques d'igualtat d'oportunitats, p. 78",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-A-0008",
+  "ambit": "A",
+  "tema": "A.6",
+  "enunciat": "Segons la Guia d'estudi, en quin any es va crear l'Institut Català de les Dones?",
+  "opcions": [
+   "El 1989.",
+   "El 1979.",
+   "El 1999.",
+   "El 2006."
+  ],
+  "correcta": "A",
+  "explicacio": "La Guia indica que l'Institut Català de les Dones es va crear el 1989 i té el repte de dissenyar estratègies de transversalitat perquè totes les polítiques incorporin la perspectiva de gènere.",
+  "font": "Guia d'estudi (juny 2026), tema A.6, 4. Polítiques d'igualtat d'oportunitats, p. 79",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-A-0009",
+  "ambit": "A",
+  "tema": "A.6",
+  "enunciat": "Segons la Guia d'estudi, quina d'aquestes intervencions públiques forma part de les dimensions de l'Estat del benestar?",
+  "opcions": [
+   "La privatització dels serveis d'educació i de sanitat.",
+   "Les transferències socials, com les pensions o el subsidi d'atur.",
+   "La supressió de les normes de protecció del consumidor.",
+   "La reducció de les intervencions per crear ocupació."
+  ],
+  "correcta": "B",
+  "explicacio": "La Guia agrupa les intervencions de l'Estat del benestar en quatre dimensions: transferències socials (pensions, subsidi d'atur), serveis, intervencions normatives de protecció i intervencions per crear ocupació.",
+  "font": "Guia d'estudi (juny 2026), tema A.6, 5.1 L'Estat del benestar, p. 80",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-A-0010",
+  "ambit": "A",
+  "tema": "A.6",
+  "enunciat": "Quina llei catalana té per objectiu ordenar i garantir el dret a un sistema de serveis socials de responsabilitat pública?",
+  "opcions": [
+   "La Llei 4/2003, del sistema de seguretat pública.",
+   "La Llei 16/1991, de les policies locals.",
+   "La Llei 12/2007, de serveis socials.",
+   "La Llei 10/1994, de la Policia de la Generalitat."
+  ],
+  "correcta": "C",
+  "explicacio": "Segons la Guia, Catalunya compta amb la Llei 12/2007, de serveis socials, que té per objectiu ordenar, estructurar, promoure i garantir el dret a un sistema de serveis socials de responsabilitat pública.",
+  "font": "Guia d'estudi (juny 2026), tema A.6, 5.2 Els serveis socials, p. 80",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-B-0001",
+  "ambit": "B",
+  "tema": "B.7",
+  "enunciat": "Segons la Guia d'estudi, en quin país neix l'Estat unitari, amb la caiguda de l'antic règim?",
+  "opcions": [
+   "A França.",
+   "Als Estats Units.",
+   "Al Regne Unit.",
+   "A Suïssa."
+  ],
+  "correcta": "A",
+  "explicacio": "La Guia explica que l'Estat unitari neix a França amb la caiguda de l'antic règim, a partir de les idees dels revolucionaris, portades a la pràctica amb la Constitució de 1791.",
+  "font": "Guia d'estudi (juny 2026), tema B.7, 1.1 L'Estat unitari i l'Estat federal, p. 159",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-B-0002",
+  "ambit": "B",
+  "tema": "B.7",
+  "enunciat": "Segons la Guia d'estudi, en quins principis es basa l'Estat unitari?",
+  "opcions": [
+   "La unitat, la pluralitat i la descentralització.",
+   "La uniformitat, l'autonomia i la cooperació.",
+   "La unitat, la uniformitat i la centralització.",
+   "La centralització, la subsidiarietat i la solidaritat."
+  ],
+  "correcta": "C",
+  "explicacio": "Segons la Guia, l'Estat unitari es basa en la unitat (un sol Estat), la uniformitat (la mateixa llei per a tot el territori) i la centralització (direcció política i administrativa des del centre).",
+  "font": "Guia d'estudi (juny 2026), tema B.7, 1.1 L'Estat unitari i l'Estat federal, p. 159",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-B-0003",
+  "ambit": "B",
+  "tema": "B.7",
+  "enunciat": "Segons la Guia d'estudi, amb quina constitució sorgeix l'Estat federal?",
+  "opcions": [
+   "La Constitució francesa de 1791.",
+   "La Constitució de Cadis de 1812.",
+   "La Llei Fonamental de Bonn de 1949.",
+   "La Constitució dels Estats Units d'Amèrica de 1787."
+  ],
+  "correcta": "D",
+  "explicacio": "La Guia indica que l'Estat federal sorgeix amb la Constitució dels Estats Units d'Amèrica de 1787, com a fórmula d'unió entre les antigues colònies britàniques.",
+  "font": "Guia d'estudi (juny 2026), tema B.7, 1.1 L'Estat unitari i l'Estat federal, p. 159",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-B-0004",
+  "ambit": "B",
+  "tema": "B.7",
+  "enunciat": "Segons la Guia d'estudi, a més de la divisió horitzontal de poders, quina divisió caracteritza l'Estat federal i reparteix el poder territorialment?",
+  "opcions": [
+   "La divisió transversal.",
+   "La divisió vertical.",
+   "La divisió jeràrquica.",
+   "La divisió funcional."
+  ],
+  "correcta": "B",
+  "explicacio": "La Guia explica que en l'Estat federal no hi ha només una divisió horitzontal de poders (executiu, legislatiu i judicial), sinó també una divisió vertical, que reparteix territorialment el poder.",
+  "font": "Guia d'estudi (juny 2026), tema B.7, 1.1 L'Estat unitari i l'Estat federal, p. 160",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-B-0005",
+  "ambit": "B",
+  "tema": "B.7",
+  "enunciat": "Segons la Guia d'estudi, quantes comunitats autònomes i ciutats autònomes es van crear a l'Estat espanyol?",
+  "opcions": [
+   "17 comunitats autònomes i 3 ciutats autònomes.",
+   "15 comunitats autònomes i 2 ciutats autònomes.",
+   "17 comunitats autònomes i 2 ciutats autònomes.",
+   "19 comunitats autònomes i cap ciutat autònoma."
+  ],
+  "correcta": "C",
+  "explicacio": "Segons la Guia, el dret d'accés a l'autonomia es va generalitzar amb la creació de 17 comunitats autònomes i de dues ciutats autònomes, Ceuta i Melilla.",
+  "font": "Guia d'estudi (juny 2026), tema B.7, 3. Les comunitats autònomes, p. 161",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-B-0006",
+  "ambit": "B",
+  "tema": "B.7",
+  "enunciat": "Segons la Guia d'estudi, amb quin nom es coneix doctrinalment l'Estat d'estructura composta que resulta de la Constitució de 1978?",
+  "opcions": [
+   "Estat autonòmic o Estat de les autonomies.",
+   "Estat federal asimètric.",
+   "Estat regional integral.",
+   "Estat unitari descentralitzat."
+  ],
+  "correcta": "A",
+  "explicacio": "La Guia explica que el resultat és un Estat d'estructura composta, al qual la Constitució no dona un qualificatiu propi, però que doctrinalment es coneix com a Estat autonòmic o Estat de les autonomies.",
+  "font": "Guia d'estudi (juny 2026), tema B.7, 2. El model territorial a la CE de 1978, p. 161",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-B-0007",
+  "ambit": "B",
+  "tema": "B.7",
+  "enunciat": "Segons la Guia d'estudi, quants anys havien de passar des de l'aprovació de l'estatut perquè les comunitats de la via de l'article 143 poguessin ampliar les seves competències?",
+  "opcions": [
+   "Tres anys.",
+   "Deu anys.",
+   "Dos anys.",
+   "Cinc anys."
+  ],
+  "correcta": "D",
+  "explicacio": "La Guia indica que les comunitats que van seguir el procediment general de l'article 143 podien ampliar successivament les seves competències, d'acord amb l'article 148.2, un cop transcorreguts cinc anys des de l'aprovació dels seus estatuts.",
+  "font": "Guia d'estudi (juny 2026), tema B.7, 3. Les comunitats autònomes, p. 162",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-B-0008",
+  "ambit": "B",
+  "tema": "B.7",
+  "enunciat": "Segons la Guia d'estudi, quines forces polítiques van signar el pacte autonòmic de 1981, que va intentar homogeneïtzar les competències de les comunitats autònomes?",
+  "opcions": [
+   "El PSOE i el PP.",
+   "El PSOE i la UCD.",
+   "La UCD i AP.",
+   "El PSOE i CiU."
+  ],
+  "correcta": "B",
+  "explicacio": "La Guia explica que el pacte autonòmic de 1981 el van signar el PSOE i la UCD, i que en aquesta línia s'emmarcà la LOAPA. El pacte entre el PSOE i el PP és del 1992.",
+  "font": "Guia d'estudi (juny 2026), tema B.7, 3. Les comunitats autònomes, p. 162",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-B-0009",
+  "ambit": "B",
+  "tema": "B.7",
+  "enunciat": "Segons la Guia d'estudi, quins municipis han de tenir necessàriament una comissió de govern?",
+  "opcions": [
+   "Els de més de deu mil habitants.",
+   "Els de més de vint mil habitants.",
+   "Els de més de cinc mil habitants.",
+   "Tots els municipis, sigui quina sigui la població."
+  ],
+  "correcta": "C",
+  "explicacio": "La Guia indica que els municipis tenen potestat d'autoorganització, amb uns òrgans mínims, i que els de més de cinc mil habitants han de tenir necessàriament una comissió de govern.",
+  "font": "Guia d'estudi (juny 2026), tema B.7, 4. Els municipis, p. 163",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-B-0010",
+  "ambit": "B",
+  "tema": "B.7",
+  "enunciat": "Segons l'Estatut d'autonomia, a quin òrgan correspon el govern i l'administració autònoma de la vegueria?",
+  "opcions": [
+   "Al Consell de Vegueria.",
+   "Al consell comarcal.",
+   "A la diputació provincial.",
+   "A la delegació territorial del Govern."
+  ],
+  "correcta": "A",
+  "explicacio": "Segons l'article 91 de l'Estatut, recollit a la Guia, el govern i l'administració autònoma de la vegueria corresponen al Consell de Vegueria, que substituirà les diputacions.",
+  "font": "Guia d'estudi (juny 2026), tema B.7, 7. Les vegueries, p. 164",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-C-0001",
+  "ambit": "C",
+  "tema": "C.1",
+  "enunciat": "Segons la Guia d'estudi, quin article de la Constitució atribueix a l'Estat la competència exclusiva sobre la seguretat pública?",
+  "opcions": [
+   "L'article 149.1.29.",
+   "L'article 148.1.22.",
+   "L'article 150.2.",
+   "L'article 104."
+  ],
+  "correcta": "A",
+  "explicacio": "La Guia indica que l'article 149.1.29 de la Constitució diu que l'Estat té competència exclusiva sobre la seguretat pública, sens perjudici que les comunitats autònomes puguin crear policies.",
+  "font": "Guia d'estudi (juny 2026), tema C.1, 2. La competència en matèria de seguretat, p. 179",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-C-0002",
+  "ambit": "C",
+  "tema": "C.1",
+  "enunciat": "Segons la Guia d'estudi, quin tipus de competència té la Generalitat en matèria de protecció civil?",
+  "opcions": [
+   "Competència compartida amb l'Estat.",
+   "Competència exclusiva.",
+   "Competència executiva.",
+   "Competència delegada pels ens locals."
+  ],
+  "correcta": "B",
+  "explicacio": "La Guia indica que correspon a la Generalitat la competència exclusiva en protecció civil, que inclou les emergències, la seguretat civil i els serveis de prevenció i extinció d'incendis.",
+  "font": "Guia d'estudi (juny 2026), tema C.1, 2.1 Emergència i protecció civil, p. 179",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-C-0003",
+  "ambit": "C",
+  "tema": "C.1",
+  "enunciat": "Segons la Guia d'estudi, quina competència correspon a la Generalitat en matèria de salvament marítim?",
+  "opcions": [
+   "La competència exclusiva, que inclou la regulació i la planificació.",
+   "La competència legislativa plena, sense intervenció de l'Estat.",
+   "La competència executiva, en els termes que determini la legislació estatal.",
+   "Cap competència: és exclusiva de l'Estat."
+  ],
+  "correcta": "C",
+  "explicacio": "La Guia diferencia la protecció civil, que és competència exclusiva, del salvament marítim, en què correspon a la Generalitat la competència executiva en els termes que determini la legislació de l'Estat.",
+  "font": "Guia d'estudi (juny 2026), tema C.1, 2.1 Emergència i protecció civil, p. 180",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-C-0004",
+  "ambit": "C",
+  "tema": "C.1",
+  "enunciat": "Segons la Guia d'estudi, on s'ha de deliberar l'autorització de noves modalitats de joc i apostes d'àmbit estatal?",
+  "opcions": [
+   "A la Junta de Seguretat de Catalunya.",
+   "Al Consell de Garanties Estatutàries.",
+   "A la Comissió de Policia de Catalunya.",
+   "A la Comissió Bilateral Generalitat-Estat."
+  ],
+  "correcta": "D",
+  "explicacio": "Segons la Guia, l'autorització de noves modalitats de joc i apostes d'àmbit estatal requereix la deliberació a la Comissió Bilateral Generalitat-Estat i l'informe previ determinant de la Generalitat.",
+  "font": "Guia d'estudi (juny 2026), tema C.1, 2.2 Joc i espectacles, p. 180",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-C-0005",
+  "ambit": "C",
+  "tema": "C.1",
+  "enunciat": "Segons la Guia d'estudi, quines empreses de seguretat privada correspon autoritzar a la Generalitat?",
+  "opcions": [
+   "Les que tenen domicili social a Catalunya i actuen només dins de Catalunya.",
+   "Totes les que operen a Catalunya, tinguin el domicili on el tinguin.",
+   "Les que tenen domicili a Catalunya, encara que actuïn a tot l'Estat.",
+   "Només les que presten serveis a les administracions catalanes."
+  ],
+  "correcta": "A",
+  "explicacio": "La Guia indica que correspon a la Generalitat autoritzar les empreses de seguretat privada que tenen el domicili social a Catalunya i l'àmbit d'actuació de les quals no ultrapassa el territori català.",
+  "font": "Guia d'estudi (juny 2026), tema C.1, 2.3 Seguretat privada, p. 180",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-C-0006",
+  "ambit": "C",
+  "tema": "C.1",
+  "enunciat": "Segons la Guia d'estudi, quina d'aquestes facultats correspon en tot cas a la Generalitat en matèria de seguretat pública?",
+  "opcions": [
+   "L'expedició del document nacional d'identitat i del passaport.",
+   "Les funcions governatives sobre els drets de reunió i manifestació.",
+   "El control d'entrada i sortida del territori d'espanyols i estrangers.",
+   "La vigilància i el control de les fronteres exteriors."
+  ],
+  "correcta": "B",
+  "explicacio": "La Guia recull que correspon a la Generalitat, en tot cas, les funcions governatives sobre l'exercici dels drets de reunió i manifestació i el compliment de les disposicions per a la conservació de la natura.",
+  "font": "Guia d'estudi (juny 2026), tema C.1, 2.4 Seguretat pública, p. 181",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-C-0007",
+  "ambit": "C",
+  "tema": "C.1",
+  "enunciat": "Segons la Guia d'estudi, mitjançant quina llei orgànica l'Estat va transferir a la Generalitat les competències executives en matèria de trànsit?",
+  "opcions": [
+   "La Llei orgànica 2/1986, de 13 de març.",
+   "La Llei orgànica 4/1981, d'1 de juny.",
+   "La Llei orgànica 6/1997, de 15 de desembre.",
+   "La Llei orgànica 6/1985, d'1 de juliol."
+  ],
+  "correcta": "C",
+  "explicacio": "Segons la Guia, l'Estat va transferir a la Generalitat les competències executives en trànsit i circulació de vehicles mitjançant la Llei orgànica 6/1997, de 15 de desembre.",
+  "font": "Guia d'estudi (juny 2026), tema C.1, 2.5 Trànsit i seguretat viària, p. 181",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-C-0008",
+  "ambit": "C",
+  "tema": "C.1",
+  "enunciat": "Segons la Guia d'estudi, quina llei va crear el Servei Català de Trànsit?",
+  "opcions": [
+   "La Llei 14/1997, de 24 de desembre.",
+   "La Llei 10/1994, d'11 de juliol.",
+   "La Llei 4/2003, de 7 d'abril.",
+   "La Llei 16/1991, de 10 de juliol."
+  ],
+  "correcta": "A",
+  "explicacio": "La Guia explica que, arran de la transferència de competències en trànsit, la Llei 14/1997, de 24 de desembre, va crear l'organisme autònom Servei Català de Trànsit.",
+  "font": "Guia d'estudi (juny 2026), tema C.1, 2.5 Trànsit i seguretat viària, p. 181",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-C-0009",
+  "ambit": "C",
+  "tema": "C.1",
+  "enunciat": "Segons la Guia d'estudi, quina és la norma que atribueix competències a la Generalitat de Catalunya?",
+  "opcions": [
+   "El Decret legislatiu 2/2003, de règim local de Catalunya.",
+   "L'Estatut d'autonomia de Catalunya.",
+   "La Llei 10/1994, de la Policia de la Generalitat.",
+   "El Reglament del Parlament de Catalunya."
+  ],
+  "correcta": "B",
+  "explicacio": "La Guia indica que la Constitució atribueix competències a l'Estat (art. 149.1) i que la norma atributiva de competències a la Generalitat és l'Estatut d'autonomia, encara que excepcionalment podria ser una llei estatal.",
+  "font": "Guia d'estudi (juny 2026), tema C.1, 1. Definició de competència, p. 179",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-D-0001",
+  "ambit": "D",
+  "tema": "D.3",
+  "enunciat": "A quina ciutat es va celebrar, el novembre de 2026, la Conferència de les Nacions Unides sobre el Canvi Climàtic (COP31)?",
+  "opcions": [
+   "Belém.",
+   "Bakú.",
+   "Adelaida.",
+   "Antalya."
+  ],
+  "correcta": "D",
+  "explicacio": "La COP31 es va celebrar a Antalya (Turquia) del 9 al 20 de novembre de 2026, amb una presidència compartida entre Turquia i Austràlia. Belém i Bakú van acollir la COP30 i la COP29.",
+  "font": "O Liberal, https://www.oliberal.com/cop-30/cop31-brasil-transmite-presidencia-da-cop-a-turquia-1.1192339, 2026-11-09 · UNFCCC, https://unfccc.int/node/655397, 2026-12-17",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-D-0002",
+  "ambit": "D",
+  "tema": "D.3",
+  "enunciat": "Quina missió de la NASA va portar quatre astronautes al voltant de la Lluna l'abril de 2026, per primera vegada des de l'era Apollo?",
+  "opcions": [
+   "Artemis I.",
+   "Artemis III.",
+   "Artemis II.",
+   "Chang'e 7."
+  ],
+  "correcta": "C",
+  "explicacio": "La missió Artemis II, enlairada l'1 d'abril de 2026 amb Reid Wiseman, Victor Glover, Christina Koch i Jeremy Hansen, va sobrevolar la Lluna i va tornar a la Terra el 10 d'abril. Artemis I (2022) no era tripulada.",
+  "font": "VilaWeb, https://www.vilaweb.cat/noticies/artemis-ii-supera-meitat-trajecte-lluna/, 2026-04-04 · Euronews, https://es.euronews.com/2026/04/05/la-tripulacion-del-artemis-ii-se-prepara-para-un-sobrevuelo-historico-de-la-luna, 2026-04-05",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-D-0003",
+  "ambit": "D",
+  "tema": "D.1",
+  "enunciat": "Qui ha rebut el 58è Premi d'Honor de les Lletres Catalanes, l'any 2026?",
+  "opcions": [
+   "Jaume Cabré.",
+   "Maria Barbal.",
+   "Biel Mesquida.",
+   "Najat El Hachmi."
+  ],
+  "correcta": "C",
+  "explicacio": "Òmnium Cultural va atorgar el 58è Premi d'Honor de les Lletres Catalanes al poeta i escriptor Biel Mesquida (anunci del 19/3/2026); el va recollir el 8 de juny de 2026 al Palau de la Música Catalana.",
+  "font": "Nació Digital, https://naciodigital.cat/cultura-i-mitjans/el-poeta-mallorqui-biel-mesquida-guanya-el-58e-premi-dhonor-de-les-lletres-catalanes.html, 2026-03-19 · VilaWeb, https://www.vilaweb.cat/noticies/emotiu-discurs-biel-mesquida-premi-honor-lletres-catalanes/, 2026-06-08",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-D-0004",
+  "ambit": "D",
+  "tema": "D.1",
+  "enunciat": "Quina alçada va assolir la Sagrada Família el febrer de 2026, amb la col·locació de la creu de la torre de Jesucrist?",
+  "opcions": [
+   "162,5 metres.",
+   "182,5 metres.",
+   "170 metres.",
+   "172,5 metres."
+  ],
+  "correcta": "D",
+  "explicacio": "El 20 de febrer de 2026 es va col·locar la creu de la torre de Jesucrist, la torre central, i la Sagrada Família va assolir la seva alçada màxima: 172,5 metres.",
+  "font": "Ara, https://en.ara.cat/society/the-holy-family-reaches-its-peak-with-the-placement-of-the-cross_1_5654296.amp.html, 2026-02-20 · Euronews, https://es.euronews.com/culture/2026/02/20/la-sagrada-familia-alcanza-su-altura-maxima-despues-de-mas-de-un-siglo, 2026-02-20",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-C-0010",
+  "ambit": "C",
+  "tema": "C.1",
+  "enunciat": "En l'àmbit del dret públic, com defineix la Guia d'estudi el terme «competència»?",
+  "opcions": [
+   "El conjunt de drets que la Constitució reconeix a tota la ciutadania.",
+   "La capacitat d'un òrgan judicial per dictar sentències en qualsevol matèria.",
+   "El conjunt de normes que aprova el Parlament en un període de sessions.",
+   "El conjunt de funcions que l'ordenament atribueix a un subjecte públic en una matèria."
+  ],
+  "correcta": "D",
+  "explicacio": "Segons la Guia, en el dret públic la competència és el conjunt de funcions que l'ordenament jurídic atribueix a un subjecte públic en una determinada matèria.",
+  "font": "Guia d'estudi (juny 2026) 2024, tema C.1, 1. Definició de competència, p. 179",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-D-0005",
+  "ambit": "D",
+  "tema": "D.3",
+  "enunciat": "Qui ha rebut el Premi Nobel de la Pau 2026?",
+  "opcions": [
+   "Narges Mohammadi.",
+   "Volker Türk.",
+   "Navi Pillay.",
+   "Iúlia Navàlnaia."
+  ],
+  "correcta": "C",
+  "explicacio": "El Comitè Nobel noruec va concedir el Premi Nobel de la Pau 2026 a la jurista sud-africana Navi Pillay, antiga alta comissionada de l'ONU per als drets humans, pels seus esforços per la pau i el dret internacional (anunci del 9/10/2026).",
+  "font": "3Cat, https://www.3cat.cat/3catinfo/ladvocada-sud-africana-navanethem-pillay-premi-nobel-de-la-pau-2026/noticia/3433299/, 2026-10-09 · Emol, https://www.emol.com/noticias/Internacional/2026/10/09/1213747/nobel-paz-ganadores-siglo-xxi.html, 2026-10-09",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-D-0006",
+  "ambit": "D",
+  "tema": "D.2",
+  "enunciat": "Quina selecció va guanyar el Mundial de futbol masculí de 2026, disputat als Estats Units, Mèxic i el Canadà?",
+  "opcions": [
+   "Espanya.",
+   "Argentina.",
+   "França.",
+   "Brasil."
+  ],
+  "correcta": "A",
+  "explicacio": "Espanya va guanyar la final del Mundial 2026 contra l'Argentina per 1-0, amb un gol de Ferran Torres a la pròrroga, el 19 de juliol de 2026 a l'estadi MetLife (Nova Jersey). És el segon títol mundial d'Espanya.",
+  "font": "FIFA, https://inside.fifa.com/es/news/espana-campeona-mundial-2026-nueva-york-nueva-jersey, 2026-07-19 · CNN Chile, https://www.cnnchile.com/deportes/la-furia-es-mas-roja-que-nunca-espana-hace-historia-y-logra-su-segundo-titulo-mundial-de-futbol-tras-vencer-a-argentina-en-una-electrizante-final/, 2026-07-19",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-D-0007",
+  "ambit": "D",
+  "tema": "D.3",
+  "enunciat": "Quin país es va convertir l'1 de gener de 2026 en el 21è estat membre de la zona euro?",
+  "opcions": [
+   "Noruega.",
+   "Bulgària.",
+   "Suïssa.",
+   "El Regne Unit."
+  ],
+  "correcta": "B",
+  "explicacio": "Bulgària va adoptar l'euro l'1 de gener de 2026 i es va convertir en el 21è estat membre de la zona euro.",
+  "font": "BCE, https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260101~c830245e42.en.html, 2026-01-01 · BTA, https://www.bta.bg/en/news/1036367-bulgaria-becomes-the-21st-eurozone-member, 2026-01-01",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-D-0008",
+  "ambit": "D",
+  "tema": "D.2",
+  "enunciat": "Quina pel·lícula va guanyar el premi Goya a la millor pel·lícula a la gala de 2026, celebrada a Barcelona?",
+  "opcions": [
+   "Sirat, d'Oliver Laxe.",
+   "Romería, de Carla Simón.",
+   "Sorda, d'Eva Libertad.",
+   "Los domingos, d'Alauda Ruiz de Azúa."
+  ],
+  "correcta": "D",
+  "explicacio": "«Los domingos», d'Alauda Ruiz de Azúa, va guanyar el Goya a la millor pel·lícula (també millor direcció i guió) a la gala celebrada a Barcelona a finals de febrer de 2026.",
+  "font": "Ara, https://es.ara.cat/cultura/cine/goya-consagran-domingos-bendicen-sirat_1_5664713.html, 2026-03-01 · Euronews, https://es.euronews.com/2026/03/01/la-pelicula-los-domingos-arrasa-en-los-goya-2026-aqui-la-lista-de-los-ganadores, 2026-03-01",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-D-0009",
+  "ambit": "D",
+  "tema": "D.2",
+  "enunciat": "Qui ha guanyat el Premi Cervantes 2026?",
+  "opcions": [
+   "Cristina Fernández Cubas.",
+   "Gonzalo Celorio.",
+   "Álvaro Pombo.",
+   "Enrique Vila-Matas."
+  ],
+  "correcta": "A",
+  "explicacio": "L'escriptora barcelonina Cristina Fernández Cubas, coneguda sobretot pels seus contes, va guanyar el Premi Cervantes 2026 (anunci del 3/11/2026). Gonzalo Celorio i Álvaro Pombo en són guanyadors d'edicions anteriors.",
+  "font": "Ara, https://en.ara.cat/culture/cristina-fernandez-cubas-after-the-cervantes-short-stories-are-like-an-unfaithful-lover-if-you-are-not-aware-of-them-they-go-off-with-someone-else_1_5899849.html, 2026-11-04 · Diari de Tarragona, https://www.diaridetarragona.com/cultura/274798/escritora-catalana-cristina-fernandez-cubas-gana-premio-cervantes-2026.html, 2026-11-03",
+  "estat": "aprovada"
+ },
+ {
+  "id": "MOS-D-0010",
+  "ambit": "D",
+  "tema": "D.1",
+  "enunciat": "Quina ciutat va acollir la sortida (Grand Départ) del Tour de França 2026?",
+  "opcions": [
+   "Florència.",
+   "Barcelona.",
+   "Bilbao.",
+   "Girona."
+  ],
+  "correcta": "B",
+  "explicacio": "El Tour de França 2026 va començar a Barcelona el 4 de juliol de 2026 amb una contrarellotge per equips a Montjuïc. Florència i Bilbao van acollir les sortides del 2024 i del 2023.",
+  "font": "Ajuntament de Barcelona, https://ajuntament.barcelona.cat/alcalde/en/news/first-stage-of-the-tour-de-france-2026-to-be-held-in-barcelona-1486267, 2025-02-25 · Ara, https://es.ara.cat/deportes/ciclismo/jonas-vingegaard-brilla-montjuic_1_5789485.html, 2026-07-04",
+  "estat": "aprovada"
  }
 ]
