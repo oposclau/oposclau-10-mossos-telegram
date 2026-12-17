@@ -21,6 +21,7 @@ Cada pregunta és un qüestionari (quiz) A–D i, a sota, la resposta amb l'expl
 - `bot/main.py`: el bot (accions `configurar`, `arrencada`, `diari`, `neteja`, `comprovar`).
 - `preguntes/banc.json`: preguntes aprovades (provisional fins que l'àrea 14 tingui el banc definitiu).
 - `estat/estat.json`: topics i missatges publicats. L'escriu el bot; no s'edita a mà.
+- `textos/descripcio.txt`: descripció del grup (Informació del grup, màx. 255 caràcters). S'aplica amb l'acció `descripcio`, només amb el vistiplau d'un soci.
 - `textos/`: informació oficial (fixada al seu topic) i normes i benvinguda (fixades al Xat lliure).
 - `.github/workflows/telegram.yml`: execució a GitHub Actions. La llança cron-job.org a les 7:30; hi ha una execució de reserva a les 7:40/8:40.
 

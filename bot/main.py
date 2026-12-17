@@ -8,6 +8,7 @@ Accions (python -m bot <accio>):
               els dilluns neteja els àmbits i publica les preguntes d'avui.
   neteja      Deixa cada àmbit amb les preguntes més recents (compte d'administració).
   comprovar   Valida el banc de preguntes i mostra l'estat.
+  descripcio  Posa a la descripció del grup el text de textos/descripcio.txt (màx. 255 caràcters).
 
 Secrets (GitHub Actions): TELEGRAM_BOT_TOKEN; per a la neteja dels dilluns,
 TG_ADMIN_API_ID, TG_ADMIN_API_HASH i TG_ADMIN_SESSION (compte d'administració d'Oposclau).
@@ -555,9 +556,24 @@ def permisos():
     print("Bot:", m.get("status"), "· gestionar temes:", m.get("can_manage_topics"), "· fixar:", m.get("can_pin_messages"))
 
 
+def descripcio():
+    """Posa la descripció del grup (Informació del grup) amb el text de textos/descripcio.txt."""
+    tg = bot()
+    text = (TEXTOS / "descripcio.txt").read_text(encoding="utf-8").strip()
+    if not text or len(text) > 255:
+        sys.exit(f"La descripció ha de tenir entre 1 i 255 caràcters (ara en té {len(text)}).")
+    xat = tg("getChat", chat_id=XAT)
+    if (xat.get("description") or "").strip() == text:
+        print("La descripció ja és aquesta; no cal canviar-la.")
+        return
+    tg("setChatDescription", chat_id=xat["id"], description=text)
+    print(f"Descripció actualitzada ({len(text)} caràcters):", text)
+
+
 if __name__ == "__main__":
     accions = {"configurar": configurar, "reorganitzar": reorganitzar, "informacio": informacio, "icones": icones, "republicar": republicar, "arrencada": arrencada, "diari": diari,
-               "neteja": lambda: (lambda e: (neteja(e), desar_estat(e)))(llegir_estat()), "comprovar": comprovar, "verificar_info": verificar_info, "permisos": permisos}
+               "neteja": lambda: (lambda e: (neteja(e), desar_estat(e)))(llegir_estat()), "comprovar": comprovar, "verificar_info": verificar_info, "permisos": permisos,
+               "descripcio": descripcio}
     accio = sys.argv[1] if len(sys.argv) > 1 else "diari"
     if accio not in accions:
         sys.exit(f"Acció desconeguda: {accio}")
