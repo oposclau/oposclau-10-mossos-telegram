@@ -507,9 +507,26 @@ def comprovar():
         sys.exit(1)
 
 
+def verificar_info():
+    """Comprova el missatge fixat del grup i si queden missatges just abans de l'índex (sense modificar-ne cap)."""
+    tg, estat = bot(), llegir_estat()
+    xat, index = estat["xat_id"], estat["info"]["index"]
+    fixat = tg("getChat", chat_id=xat).get("pinned_message", {})
+    print("Darrer missatge fixat:", fixat.get("message_id"), "tema", fixat.get("message_thread_id"),
+          "·", (fixat.get("text") or "")[:40].replace("\n", " "))
+    for mid in range(index - 8, index):
+        try:
+            tg("editMessageReplyMarkup", chat_id=xat, message_id=mid, reply_markup={"inline_keyboard": []})
+            print(mid, "existeix (del bot)")
+        except RuntimeError as err:
+            m = str(err)
+            estat_m = "no existeix" if "not found" in m else ("existeix (del bot)" if "not modified" in m else m)
+            print(mid, estat_m)
+
+
 if __name__ == "__main__":
     accions = {"configurar": configurar, "reorganitzar": reorganitzar, "informacio": informacio, "icones": icones, "republicar": republicar, "arrencada": arrencada, "diari": diari,
-               "neteja": lambda: (lambda e: (neteja(e), desar_estat(e)))(llegir_estat()), "comprovar": comprovar}
+               "neteja": lambda: (lambda e: (neteja(e), desar_estat(e)))(llegir_estat()), "comprovar": comprovar, "verificar_info": verificar_info}
     accio = sys.argv[1] if len(sys.argv) > 1 else "diari"
     if accio not in accions:
         sys.exit(f"Acció desconeguda: {accio}")
