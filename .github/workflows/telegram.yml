@@ -39,8 +39,8 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT || '@oposclau_mossos' }}
-          # @usuari del canal públic. Mentre la variable estigui buida, el bot no publica res al canal.
-          TELEGRAM_CANAL: ${{ vars.TELEGRAM_CANAL }}
+          # @usuari del canal públic (es pot canviar amb la variable TELEGRAM_CANAL).
+          TELEGRAM_CANAL: ${{ vars.TELEGRAM_CANAL || '@oposclau_test_mossos' }}
           TG_ADMIN_API_ID: ${{ secrets.TG_ADMIN_API_ID }}
           TG_ADMIN_API_HASH: ${{ secrets.TG_ADMIN_API_HASH }}
           TG_ADMIN_SESSION: ${{ secrets.TG_ADMIN_SESSION }}

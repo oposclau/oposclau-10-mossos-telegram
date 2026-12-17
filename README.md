@@ -44,7 +44,7 @@ Mai s'escriuen tokens, sessions ni contrasenyes al codi, a xats o a documents.
 El canal és l'aparador públic: hi surt la pregunta i el grup dona la resposta explicada. El grup té temes, i Telegram no permet que un grup amb temes sigui el grup de comentaris d'un canal; per això el canal porta al grup amb botons.
 
 1. Una persona crea el canal (el propietari no pot ser el bot) i hi afegeix @Oposclau_mossos_bot com a administrador amb permís per publicar i editar missatges.
-2. A GitHub, *Settings › Secrets and variables › Actions › Variables*, es crea la variable `TELEGRAM_CANAL` amb el @usuari del canal.
+2. El canal és @oposclau_test_mossos (valor per defecte al workflow; es pot canviar amb la variable de GitHub `TELEGRAM_CANAL`).
 3. Acció `canal_configurar`: comprova els permisos i crea al grup l'enllaç d'invitació «Canal» (serveix per comptar quanta gent entra des del canal).
 4. Acció `canal_presentacio`: publica i fixa el missatge de presentació. Si es torna a llançar, l'edita.
 
