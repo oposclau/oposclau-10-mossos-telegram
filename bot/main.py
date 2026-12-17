@@ -705,13 +705,24 @@ def verificar_info():
 
 def esborrar_info_antic():
     """Esborra el text provisional que «configurar» va publicar i fixar al tema «Informació oficial»
-    (textos/info.html), substituït per l'índex i les fitxes. Abans d'esborrar comprova que el missatge
+    (textos/info.html), substituït per l'índex i les fitxes. Ids a esborrar al camp «respostes»; buit, només comprova. Abans d'esborrar comprova que el missatge
     és aquest text exacte: el torna a editar amb el mateix text i només continua si Telegram respon
     «message is not modified». Un bot només pot esborrar missatges de menys de 48 h."""
     tg, estat = bot(), llegir_estat()
     xat, tema = estat["xat_id"], estat["topics"]["info"]
     text = (TEXTOS / "info.html").read_text(encoding="utf-8")
-    for mid in (tema + 1,):
+    ids = [int(x) for x in os.environ.get("CORREGIR_RESPOSTES", "").split(",") if x.strip().isdigit()]
+    if not ids:
+        # Sense ids: només es comprova quins missatges hi ha després de la creació del tema (sense tocar-los).
+        for mid in range(tema + 1, tema + 40):
+            try:
+                tg("editMessageReplyMarkup", chat_id=xat, message_id=mid, reply_markup={"inline_keyboard": []})
+                print(mid, "existeix (del bot)")
+            except RuntimeError as err:
+                m = str(err)
+                print(mid, "no existeix" if "not found" in m else ("existeix (del bot)" if "not modified" in m else m))
+        return
+    for mid in ids:
         try:
             tg("editMessageText", chat_id=xat, message_id=mid, text=text, parse_mode="HTML",
                link_preview_options={"is_disabled": True})
