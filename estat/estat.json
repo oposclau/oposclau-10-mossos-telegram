@@ -399,5 +399,19 @@
   "C": 11,
   "D": 5
  },
- "darrer_diari": "2026-12-17"
+ "darrer_diari": "2026-12-17",
+ "info": {
+  "index": 189,
+  "01_convocatoria": 190,
+  "02_inscripcio": 191,
+  "03_proves": 192,
+  "04_prova_fisica": 193,
+  "05_temari": 194,
+  "05_temari_pdf1": 195,
+  "05_temari_pdf2": 196,
+  "06_examens": 197,
+  "07_calendari": 198,
+  "08_llistes": 199,
+  "09_enllacos": 200
+ }
 }
