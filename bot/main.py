@@ -70,7 +70,13 @@ class Telegram:
         if espera > 0 and metode.startswith(("send", "copy")):
             time.sleep(espera)
         for intent in range(6):
-            r = requests.post(self.url + metode, json=params, timeout=60)
+            try:
+                r = requests.post(self.url + metode, json=params, timeout=60)
+            except requests.ConnectionError as err:
+                # Connexió tallada abans de rebre resposta: es torna a provar.
+                print(f"Avís: {metode}: connexió tallada ({err.__class__.__name__}), reintent {intent + 1}")
+                time.sleep(5 * (intent + 1))
+                continue
             dades = r.json()
             if dades.get("ok"):
                 if metode.startswith(("send", "copy")):
