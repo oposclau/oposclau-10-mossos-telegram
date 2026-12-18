@@ -329,28 +329,64 @@
    "id": "MOS-A-TG-011",
    "ambit": "A",
    "num": 11,
-   "topic": "dia",
+   "topic": "A",
    "data": "2026-12-17",
-   "enquesta": 207,
-   "resposta": 208
+   "enquesta": 222,
+   "resposta": 223
   },
   {
    "id": "MOS-B-TG-011",
    "ambit": "B",
    "num": 11,
-   "topic": "dia",
+   "topic": "B",
    "data": "2026-12-17",
-   "enquesta": 185,
-   "resposta": 186
+   "enquesta": 224,
+   "resposta": 225
   },
   {
    "id": "MOS-C-TG-011",
    "ambit": "C",
    "num": 11,
-   "topic": "dia",
+   "topic": "C",
    "data": "2026-12-17",
-   "enquesta": 187,
-   "resposta": 188
+   "enquesta": 226,
+   "resposta": 227
+  },
+  {
+   "id": "MOS-A-TG-012",
+   "ambit": "A",
+   "num": 12,
+   "topic": "dia",
+   "data": "2026-12-18",
+   "enquesta": 228,
+   "resposta": 229
+  },
+  {
+   "id": "MOS-B-TG-012",
+   "ambit": "B",
+   "num": 12,
+   "topic": "dia",
+   "data": "2026-12-18",
+   "enquesta": 230,
+   "resposta": 231
+  },
+  {
+   "id": "MOS-C-TG-012",
+   "ambit": "C",
+   "num": 12,
+   "topic": "dia",
+   "data": "2026-12-18",
+   "enquesta": 232,
+   "resposta": 233
+  },
+  {
+   "id": "MOS-D-TG-006",
+   "ambit": "D",
+   "num": 6,
+   "topic": "dia",
+   "data": "2026-12-18",
+   "enquesta": 234,
+   "resposta": 235
   }
  ],
  "usades": [
@@ -391,15 +427,19 @@
   "MOS-D-TG-005",
   "MOS-A-TG-011",
   "MOS-B-TG-011",
-  "MOS-C-TG-011"
+  "MOS-C-TG-011",
+  "MOS-A-TG-012",
+  "MOS-B-TG-012",
+  "MOS-C-TG-012",
+  "MOS-D-TG-006"
  ],
  "comptador": {
-  "A": 11,
-  "B": 11,
-  "C": 11,
-  "D": 5
+  "A": 12,
+  "B": 12,
+  "C": 12,
+  "D": 6
  },
- "darrer_diari": "2026-12-17",
+ "darrer_diari": "2026-12-18",
  "info": {
   "index": 189,
   "01_convocatoria": 190,
@@ -417,6 +457,14 @@
  "canal": {
   "id": -1005637285198,
   "invitacio": "https://t.me/+UtS-H7Ou-hBhMThk",
-  "presentacio": 4
+  "presentacio": 4,
+  "publicades": [
+   {
+    "id": "MOS-A-TG-012",
+    "data": "2026-12-18",
+    "missatge": 9
+   }
+  ],
+  "darrera": "2026-12-18"
  }
 }
