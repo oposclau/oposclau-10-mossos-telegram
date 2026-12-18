@@ -1,28 +1,37 @@
 [
  {
-  "rang": "Preguntes!AD13:AE13",
+  "rang": "Preguntes!AD14:AE14",
   "valors": [
    [
-    "2026-12-17",
-    "A.11"
+    "2026-12-18",
+    "A.12"
    ]
   ]
  },
  {
-  "rang": "Preguntes!AD27:AE27",
+  "rang": "Preguntes!AD28:AE28",
   "valors": [
    [
-    "2026-12-17",
-    "B.11"
+    "2026-12-18",
+    "B.12"
    ]
   ]
  },
  {
-  "rang": "Preguntes!AD41:AE41",
+  "rang": "Preguntes!AD42:AE42",
   "valors": [
    [
-    "2026-12-17",
-    "C.11"
+    "2026-12-18",
+    "C.12"
+   ]
+  ]
+ },
+ {
+  "rang": "Preguntes!AD50:AE50",
+  "valors": [
+   [
+    "2026-12-18",
+    "D.6"
    ]
   ]
  }
