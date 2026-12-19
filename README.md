@@ -10,7 +10,8 @@ Documentació de l'àrea: Notion › Àrees de treball › *10 · Mossos · Tele
 | --- | --- | --- |
 | Cada dia, 7:30 (Europe/Madrid) | Passa les preguntes d'ahir de «Pregunta del dia» al seu àmbit i publica les d'avui: A, B i C cada dia; D dilluns, dimecres i divendres | Bot |
 | Dilluns, 7:30 | Deixa cada àmbit amb les 7 preguntes més recents (3 a l'Àmbit D) | Compte d'administració d'Oposclau |
-| Cada dia, 7:30 (si hi ha canal) | Publica al canal públic 1 pregunta d'avui (rotació A, B, C) sense explicació, amb els botons «Resposta explicada i font al grup» i «Entra al grup gratuït» | Bot |
+| Cada dia, 7:30 (si hi ha canal) | Publica al canal públic 1 pregunta reciclada del grup (una que ja hi ha sortit abans d'avui i que encara hi és; rotació A, B, C, sense repetir) sense explicació, amb els botons «Resposta explicada i font al grup» i «Entra al grup gratuït» | Bot |
+| Cada 5 dies (si hi ha canal) | Cicles de 5 al canal: dia 1, 1 pregunta; dia 5, 5 preguntes; el dia 6 s'esborren totes i es comença amb 1 | Bot i, per als missatges de més de 48 h, compte d'administració |
 | Dilluns, 7:30 (si hi ha canal) | Publica al canal el resum de la setmana passada amb el botó per entrar al grup | Bot |
 | Dijous | Obre un *issue* si queden menys de 2 setmanes de preguntes al banc | Bot |
 
@@ -51,7 +52,7 @@ El canal és l'aparador públic: hi surt la pregunta i el grup dona la resposta 
 3. Acció `canal_configurar`: comprova els permisos i crea al grup l'enllaç d'invitació «Canal» (serveix per comptar quanta gent entra des del canal).
 4. Acció `canal_presentacio`: publica i fixa el missatge de presentació. Si es torna a llançar, l'edita.
 
-A partir d'aquí, l'acció `diari` hi publica sola. Quan una pregunta passa de «Pregunta del dia» al seu àmbit, el bot actualitza el botó del canal perquè continuï portant a la resposta. Si alguna cosa del canal falla, s'obre un *issue* i la publicació del grup continua igual.
+A partir d'aquí, l'acció `diari` hi publica sola. Les preguntes del canal són reciclades del grup i van en cicles de 5: quan n'hi ha 5, el 6è dia s'esborren i es torna a començar. Un bot només pot esborrar missatges de menys de 48 h, així que l'esborrat el fa el compte d'administració (els mateixos secrets que la neteja dels dilluns), que ha de ser administrador del canal amb permís per esborrar missatges. Si no pot, s'obre un *issue*, el cicle nou comença igualment i es torna a provar al cicle següent. Quan una pregunta passa de «Pregunta del dia» al seu àmbit, el bot actualitza el botó del canal perquè continuï portant a la resposta. Si alguna cosa del canal falla, s'obre un *issue* i la publicació del grup continua igual.
 
 ## Banc de preguntes
 
