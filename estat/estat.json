@@ -356,37 +356,64 @@
    "id": "MOS-A-TG-012",
    "ambit": "A",
    "num": 12,
-   "topic": "dia",
+   "topic": "A",
    "data": "2026-12-18",
-   "enquesta": 228,
-   "resposta": 229
+   "enquesta": 248,
+   "resposta": 249
   },
   {
    "id": "MOS-B-TG-012",
    "ambit": "B",
    "num": 12,
-   "topic": "dia",
+   "topic": "B",
    "data": "2026-12-18",
-   "enquesta": 230,
-   "resposta": 231
+   "enquesta": 250,
+   "resposta": 251
   },
   {
    "id": "MOS-C-TG-012",
    "ambit": "C",
    "num": 12,
-   "topic": "dia",
+   "topic": "C",
    "data": "2026-12-18",
-   "enquesta": 232,
-   "resposta": 233
+   "enquesta": 252,
+   "resposta": 253
   },
   {
    "id": "MOS-D-TG-006",
    "ambit": "D",
    "num": 6,
-   "topic": "dia",
+   "topic": "D",
    "data": "2026-12-18",
-   "enquesta": 234,
-   "resposta": 235
+   "enquesta": 254,
+   "resposta": 255
+  },
+  {
+   "id": "MOS-A-TG-013",
+   "ambit": "A",
+   "num": 13,
+   "topic": "dia",
+   "data": "2026-12-19",
+   "enquesta": 256,
+   "resposta": 257
+  },
+  {
+   "id": "MOS-B-TG-013",
+   "ambit": "B",
+   "num": 13,
+   "topic": "dia",
+   "data": "2026-12-19",
+   "enquesta": 258,
+   "resposta": 259
+  },
+  {
+   "id": "MOS-C-TG-013",
+   "ambit": "C",
+   "num": 13,
+   "topic": "dia",
+   "data": "2026-12-19",
+   "enquesta": 260,
+   "resposta": 261
   }
  ],
  "usades": [
@@ -431,15 +458,18 @@
   "MOS-A-TG-012",
   "MOS-B-TG-012",
   "MOS-C-TG-012",
-  "MOS-D-TG-006"
+  "MOS-D-TG-006",
+  "MOS-A-TG-013",
+  "MOS-B-TG-013",
+  "MOS-C-TG-013"
  ],
  "comptador": {
-  "A": 12,
-  "B": 12,
-  "C": 12,
+  "A": 13,
+  "B": 13,
+  "C": 13,
   "D": 6
  },
- "darrer_diari": "2026-12-18",
+ "darrer_diari": "2026-12-19",
  "info": {
   "index": 189,
   "01_convocatoria": 190,
@@ -462,9 +492,15 @@
    {
     "id": "MOS-A-TG-012",
     "data": "2026-12-18",
-    "missatge": 9
+    "missatge": 9,
+    "enllac": "A/249"
+   },
+   {
+    "id": "MOS-B-TG-013",
+    "data": "2026-12-19",
+    "missatge": 10
    }
   ],
-  "darrera": "2026-12-18"
+  "darrera": "2026-12-19"
  }
 }
