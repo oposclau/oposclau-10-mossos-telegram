@@ -18,7 +18,8 @@ Accions (python -m bot <accio>):
   canal_presentacio Publica i fixa al canal el missatge de presentació (textos/canal_presentacio.html).
 
 Canal públic (opcional): si la variable TELEGRAM_CANAL té el @usuari del canal, l'acció diari hi publica
-cada dia una pregunta (sense explicació) amb un botó a la resposta del grup, i els dilluns un resum.
+cada dia una pregunta reciclada del grup (sense explicació) amb un botó a la resposta del grup, i els dilluns
+un resum. Cicles de 5: quan n'hi ha 5, el 6è dia s'esborren totes i es torna a començar amb 1.
 
 Secrets (GitHub Actions): TELEGRAM_BOT_TOKEN; per a la neteja dels dilluns,
 TG_ADMIN_API_ID, TG_ADMIN_API_HASH i TG_ADMIN_SESSION (compte d'administració d'Oposclau).
@@ -283,21 +284,93 @@ def canal_a_punt(estat):
     return True
 
 
+CICLE_CANAL = 5  # el canal acumula 5 preguntes; el 6è dia s'esborren totes i comença un cicle nou
+
+
+def canal_triar(estat, data):
+    """Tria una pregunta reciclada: una que ja ha sortit al grup (abans d'avui) i que encara hi és,
+    perquè el botó porti a la resposta. Rotació A, B, C; s'evita repetir les que ja han sortit al canal."""
+    ja_al_canal = set(estat["canal"].get("usades", []))
+    ja_al_canal |= {c["id"] for c in estat["canal"].get("publicades", [])}
+    al_grup = [r for r in estat["publicades"] if r["topic"] in AMBITS and r["data"] < data.isoformat()]
+    recents = lambda regs: sorted(regs, key=lambda r: (r["data"], r["num"]), reverse=True)
+    ambit = "ABC"[data.toordinal() % 3]
+    for candidats in (
+        [r for r in al_grup if r["ambit"] == ambit and r["id"] not in ja_al_canal],
+        [r for r in al_grup if r["id"] not in ja_al_canal],
+    ):
+        if candidats:
+            return recents(candidats)[0]
+    return None
+
+
+def canal_esborrar(tg, estat, ids):
+    """Esborra missatges del canal. Prova amb el bot; el que el bot no pugui esborrar (Telegram limita
+    els bots a missatges de menys de 48 h) ho esborra el compte d'administració. Retorna els pendents."""
+    canal, pendents = estat["canal"], []
+    for m in ids:
+        try:
+            tg("deleteMessage", chat_id=canal["id"], message_id=m)
+        except RuntimeError as err:
+            if "not found" in str(err):
+                continue  # ja no hi és (esborrat a mà)
+            pendents.append(m)
+    if not pendents:
+        return []
+    api_id, api_hash, sessio = (os.environ.get(k) for k in ("TG_ADMIN_API_ID", "TG_ADMIN_API_HASH", "TG_ADMIN_SESSION"))
+    if not (api_id and api_hash and sessio):
+        return pendents
+    try:
+        from telethon.sync import TelegramClient
+        from telethon.sessions import StringSession
+
+        with TelegramClient(StringSession(sessio), int(api_id), api_hash) as client:
+            client.delete_messages(CANAL if CANAL.startswith("@") else canal["id"], pendents)
+        return []
+    except Exception as err:
+        print(f"Avís: el compte d'administració no ha pogut esborrar al canal: {err}")
+        return pendents
+
+
+def canal_nou_cicle(tg, estat):
+    """El 6è dia: esborra les 5 preguntes del cicle anterior (i les que havien quedat pendents)."""
+    canal = estat["canal"]
+    cicle = canal["cicle"]
+    ids = cicle["missatges"] + canal.get("pendents_esborrar", [])
+    pendents = canal_esborrar(tg, estat, ids)
+    esborrats = set(ids) - set(pendents)
+    canal["publicades"] = [c for c in canal.get("publicades", []) if c["missatge"] not in esborrats]
+    canal["pendents_esborrar"] = pendents
+    if pendents:
+        avisar("Canal: no s'han pogut esborrar aquestes preguntes del cicle anterior (missatges "
+               f"{', '.join(map(str, pendents))}). Cal que el compte d'administració sigui administrador del canal "
+               "amb permís per esborrar missatges, o esborrar-les a mà. Es tornarà a provar al cicle següent.")
+    print(f"Canal: cicle nou; esborrades {len(esborrats)} preguntes del cicle anterior.")
+    canal["cicle"] = {"inici": None, "missatges": []}
+
+
 def canal_pregunta(tg, estat, banc, data):
-    """Publica al canal 1 pregunta d'avui (rotació A, B, C), com a qüestionari sense explicació."""
+    """Publica al canal 1 pregunta reciclada del grup, com a qüestionari sense explicació.
+    Cicles de 5: dia 1, 1 pregunta; ... dia 5, 5 preguntes; dia 6, s'esborren i es torna a començar."""
     avui_s = data.isoformat()
     canal = estat["canal"]
     if canal.get("darrera") == avui_s:
         return
-    ambit = "ABC"[data.toordinal() % 3]
-    del_dia = [r for r in estat["publicades"] if r["topic"] == "dia" and r["data"] == avui_s]
-    reg = next((r for r in del_dia if r["ambit"] == ambit), del_dia[0] if del_dia else None)
+    if "cicle" not in canal:  # primer cop: les preguntes que ja hi ha al canal formen el cicle actual
+        anteriors = canal.get("publicades", [])
+        canal["cicle"] = {"inici": anteriors[0]["data"] if anteriors else None,
+                          "missatges": [c["missatge"] for c in anteriors]}
+    reg = canal_triar(estat, data)
     if not reg:
+        avisar(f"Canal: el {avui_s} no hi ha cap pregunta del grup per reciclar.")
         return
     p = next((q for q in banc if q["id"] == reg["id"]), None)
     if not p:
         avisar(f"Canal: no s'ha trobat la pregunta {reg['id']} al banc.")
         return
+    if len(canal["cicle"]["missatges"]) >= CICLE_CANAL:
+        canal_nou_cicle(tg, estat)
+        desar_estat(estat)
     m = tg(
         "sendPoll",
         chat_id=canal["id"],
@@ -309,8 +382,13 @@ def canal_pregunta(tg, estat, banc, data):
         explanation=PEU_CANAL,
         reply_markup=botons_canal(estat, reg),
     )
-    canal.setdefault("publicades", []).append({"id": reg["id"], "data": avui_s, "missatge": m["message_id"]})
+    canal.setdefault("publicades", []).append({"id": reg["id"], "data": avui_s, "missatge": m["message_id"],
+                                               "enllac": f"{reg['topic']}/{reg['resposta']}"})
+    canal.setdefault("usades", []).append(reg["id"])
+    canal["cicle"]["missatges"].append(m["message_id"])
+    canal["cicle"]["inici"] = canal["cicle"]["inici"] or avui_s
     canal["darrera"] = avui_s
+    print(f"Canal: {reg['id']} (dia {len(canal['cicle']['missatges'])} de {CICLE_CANAL} del cicle).")
 
 
 def canal_actualitzar_botons(tg, estat):
@@ -783,7 +861,8 @@ def canal_configurar():
     jo = tg("getMe")
     m = tg("getChatMember", chat_id=canal["id"], user_id=jo["id"])
     print("Canal:", canal.get("title"), "·", CANAL, "· bot:", m.get("status"),
-          "· publicar:", m.get("can_post_messages"), "· editar:", m.get("can_edit_messages"))
+          "· publicar:", m.get("can_post_messages"), "· editar:", m.get("can_edit_messages"),
+          "· esborrar:", m.get("can_delete_messages"))
     if m.get("status") != "administrator" or not m.get("can_post_messages") or not m.get("can_edit_messages"):
         sys.exit("El bot ha de ser administrador del canal amb permís per publicar i editar missatges.")
     dades = estat.setdefault("canal", {})
