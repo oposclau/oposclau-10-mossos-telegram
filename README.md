@@ -25,6 +25,7 @@ Cada pregunta és un qüestionari (quiz) A–D i, a sota, la resposta amb l'expl
 - `preguntes/banc.json`: preguntes aprovades (provisional fins que l'àrea 14 tingui el banc definitiu).
 - `estat/estat.json`: topics i missatges publicats. L'escriu el bot; no s'edita a mà.
 - `textos/descripcio.txt`: descripció del grup (Informació del grup, màx. 255 caràcters). S'aplica amb l'acció `descripcio`, només amb el vistiplau d'un soci.
+- `textos/titol.txt`: títol del grup (màx. 128 caràcters). S'aplica amb l'acció `titol`, només amb el vistiplau d'un soci. El canvi deixa un missatge de servei al grup.
 - `textos/canal_descripcio.txt` i `textos/canal_presentacio.html`: descripció i missatge fixat del canal públic.
 - `textos/canal_titol.txt`: títol del canal públic (màx. 128 caràcters). S'aplica amb l'acció `canal_titol`, i la descripció amb `canal_descripcio`, només amb el vistiplau d'un soci.
 - `textos/`: informació oficial (fixada al seu topic) i normes i benvinguda (fixades al Xat lliure).

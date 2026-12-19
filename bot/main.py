@@ -9,6 +9,8 @@ Accions (python -m bot <accio>):
   neteja      Deixa cada àmbit amb les preguntes més recents (compte d'administració).
   comprovar   Valida el banc de preguntes i mostra l'estat.
   descripcio  Posa a la descripció del grup el text de textos/descripcio.txt (màx. 255 caràcters).
+  titol       Posa al grup el títol de textos/titol.txt (màx. 128 caràcters; cal el permís de canviar
+              la informació del grup).
   canal_configurar  Comprova que el bot és administrador del canal i crea al grup l'enllaç d'invitació «Canal».
   canal_descripcio  Posa a la descripció del canal el text de textos/canal_descripcio.txt (cal el permís
                     de canviar la informació del canal).
@@ -748,20 +750,26 @@ def descripcio(fitxer="descripcio.txt", xat_nom=None):
     print(f"Descripció actualitzada ({len(text)} caràcters):", text)
 
 
+def titol(fitxer="titol.txt", xat_nom=None):
+    """Posa el títol del grup (o del xat indicat) amb el text de textos/<fitxer> (màx. 128 caràcters)."""
+    tg = bot()
+    text = (TEXTOS / fitxer).read_text(encoding="utf-8").strip()
+    if not text or len(text) > 128:
+        sys.exit(f"El títol ha de tenir entre 1 i 128 caràcters (ara en té {len(text)}).")
+    xat = tg("getChat", chat_id=xat_nom or XAT)
+    if (xat.get("title") or "").strip() == text:
+        print("El títol ja és aquest; no cal canviar-lo.")
+        return
+    print("Títol anterior:", xat.get("title"))
+    tg("setChatTitle", chat_id=xat["id"], title=text)
+    print(f"Títol actualitzat ({len(text)} caràcters):", text)
+
+
 def canal_titol():
     """Posa el títol del canal amb el text de textos/canal_titol.txt."""
     if not CANAL:
         sys.exit("Falta la variable TELEGRAM_CANAL (@usuari del canal).")
-    tg = bot()
-    text = (TEXTOS / "canal_titol.txt").read_text(encoding="utf-8").strip()
-    if not text or len(text) > 128:
-        sys.exit(f"El títol ha de tenir entre 1 i 128 caràcters (ara en té {len(text)}).")
-    canal = tg("getChat", chat_id=CANAL)
-    if (canal.get("title") or "").strip() == text:
-        print("El títol ja és aquest; no cal canviar-lo.")
-        return
-    tg("setChatTitle", chat_id=canal["id"], title=text)
-    print(f"Títol del canal actualitzat ({len(text)} caràcters):", text)
+    titol("canal_titol.txt", CANAL)
 
 
 def canal_configurar():
@@ -814,7 +822,7 @@ if __name__ == "__main__":
                "neteja": lambda: (lambda e: (neteja(e), desar_estat(e)))(llegir_estat()), "comprovar": comprovar, "verificar_info": verificar_info, "permisos": permisos,
                "descripcio": descripcio, "canal_configurar": canal_configurar, "canal_presentacio": canal_presentacio,
                "canal_descripcio": lambda: descripcio("canal_descripcio.txt", CANAL or sys.exit("Falta TELEGRAM_CANAL.")),
-               "canal_titol": canal_titol, "corregir": corregir}
+               "titol": titol, "canal_titol": canal_titol, "corregir": corregir}
     accio = sys.argv[1] if len(sys.argv) > 1 else "diari"
     if accio not in accions:
         sys.exit(f"Acció desconeguda: {accio}")
